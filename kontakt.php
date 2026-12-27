@@ -1,8 +1,7 @@
 <?php
 // Formularz kontaktowy equix.pl – wysyła zgłoszenie e-mailem.
-// Adres odbiorcy NIE jest w tym pliku (repozytorium jest publiczne).
-// Leży w pliku equix-kontakt.php w katalogu domowym na serwerze WebH, poza katalogiem strony:
-//   <?php return ['do' => 'twoj@adres.pl', 'od' => 'formularz@equix.pl'];
+// Opcjonalnie inny odbiorca: plik equix-kontakt.php w katalogu domowym na serwerze WebH (poza katalogiem strony):
+//   <?php return ['do' => 'inny@adres.pl'];
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
 
@@ -10,11 +9,14 @@ function koniec($ok, $kod = 200) { http_response_code($kod); echo json_encode(['
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') koniec(false, 405);
 
+// Domyślnie zgłoszenia idą na skrzynkę firmową (adres złożony z części, żeby nie łapały go proste roboty).
+// Plik equix-kontakt.php w katalogu domowym serwera, jeśli istnieje, nadpisuje te ustawienia.
+$domyslny = 'info' . '@' . 'equix' . '.pl';
+$cfg = ['do' => $domyslny, 'od' => $domyslny];
 $cfgPlik = dirname(__DIR__, 2) . '/equix-kontakt.php';
-if (!is_file($cfgPlik)) koniec(false, 500);
-$cfg = require $cfgPlik;
+if (is_file($cfgPlik)) { $c = require $cfgPlik; if (is_array($c)) $cfg = array_merge($cfg, $c); }
 if (empty($cfg['do']) || !filter_var($cfg['do'], FILTER_VALIDATE_EMAIL)) koniec(false, 500);
-$od = filter_var($cfg['od'] ?? '', FILTER_VALIDATE_EMAIL) ? $cfg['od'] : 'formularz@equix.pl';
+$od = filter_var($cfg['od'] ?? '', FILTER_VALIDATE_EMAIL) ? $cfg['od'] : $domyslny;
 
 // bot wypełnił ukryte pole – udajemy sukces, nic nie wysyłamy
 if (!empty($_POST['pole-bot'])) koniec(true);

@@ -1,7 +1,8 @@
 <?php
 // Formularz kontaktowy equix.pl – wysyła zgłoszenie e-mailem.
-// Opcjonalnie inny odbiorca: plik equix-kontakt.php w katalogu domowym na serwerze WebH (poza katalogiem strony):
-//   <?php return ['do' => 'inny@adres.pl'];
+// Hasło skrzynki (i ewentualnie inny odbiorca) w pliku equix-kontakt.php w katalogu domowym serwera WebH,
+// poza katalogiem strony i poza repozytorium:
+//   <?php return ['haslo' => 'HASLO_DO_info@equix.pl'];
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
 
@@ -57,5 +58,27 @@ $naglowki = [
 if (filter_var($kontakt, FILTER_VALIDATE_EMAIL)) $naglowki[] = 'Reply-To: ' . $kontakt;
 
 $tytul = '=?UTF-8?B?' . base64_encode('Zapytanie z equix.pl – ' . $temat . ' – ' . $imie) . '?=';
-$wyslano = mail($cfg['do'], $tytul, $tresc, implode("\r\n", $naglowki), '-f' . $od);
+// Wysyłka przez serwer pocztowy WebH z logowaniem (hasło skrzynki tylko w pliku na serwerze).
+// Bez hasła w konfiguracji – zwykła funkcja mail().
+function smtpWyslij($cfg, $od, $do, $tytul, $tresc, $naglowki) {
+  $host = $cfg['smtp'] ?? 'smtp.webh.email';
+  $s = @stream_socket_client('ssl://' . $host . ':465', $en, $es, 15);
+  if (!$s) return false;
+  stream_set_timeout($s, 15);
+  $czytaj = function () use ($s) { $o = ''; while (($l = fgets($s, 515)) !== false) { $o .= $l; if (strlen($l) < 4 || $l[3] === ' ') break; } return $o; };
+  $kmd = function ($c, $kod) use ($s, $czytaj) { if ($c !== null) fwrite($s, $c . "\r\n"); $o = $czytaj(); return strncmp($o, (string)$kod, 3) === 0; };
+  $ok = $kmd(null, 220) && $kmd('EHLO equix.pl', 250) && $kmd('AUTH LOGIN', 334)
+     && $kmd(base64_encode($cfg['login'] ?? $od), 334) && $kmd(base64_encode($cfg['haslo']), 235)
+     && $kmd('MAIL FROM:<' . $od . '>', 250) && $kmd('RCPT TO:<' . $do . '>', 250) && $kmd('DATA', 354);
+  if ($ok) {
+    $wiad = 'To: <' . $do . ">\r\n" . 'Subject: ' . $tytul . "\r\n" . 'Date: ' . date('r') . "\r\n" . 'MIME-Version: 1.0' . "\r\n" . implode("\r\n", $naglowki) . "\r\n\r\n";
+    $wiad .= preg_replace('/^\./m', '..', str_replace(["\r\n", "\n"], ["\n", "\r\n"], $tresc));
+    $ok = $kmd($wiad . "\r\n.", 250);
+  }
+  @fwrite($s, "QUIT\r\n"); fclose($s);
+  return $ok;
+}
+$wyslano = !empty($cfg['haslo'])
+  ? smtpWyslij($cfg, $od, $cfg['do'], $tytul, $tresc, $naglowki)
+  : @mail($cfg['do'], $tytul, $tresc, implode("\r\n", $naglowki), '-f' . $od);
 koniec($wyslano, $wyslano ? 200 : 500);

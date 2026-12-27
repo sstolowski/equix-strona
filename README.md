@@ -1,0 +1,2 @@
+# equix-strona
+Strona Equix

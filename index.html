@@ -288,6 +288,28 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 .cbar{transform:translateY(calc(100% + 16px));opacity:0;transition:none;background:#14213D;border-top:0;border-radius:18px 18px 0 0;box-shadow:none}.cbar.on{opacity:1}}
 @media(max-width:600px){.cbar.hand{transition:none}}
 @media(max-width:600px){.cbar.anim:not(.hand){transition:transform .38s cubic-bezier(.22,.61,.36,1),opacity .3s ease-out}}@media(max-width:600px) and (prefers-reduced-motion:reduce){.cbar.anim{transition:none}}
+.phrow{display:flex;gap:12px;margin:40px 0 8px}@media(min-width:901px){.phrow .ph{flex:var(--a) 1 0;aspect-ratio:var(--a)}.phrow .ph img{object-fit:cover}}
+.ph{position:relative;display:block;overflow:hidden;border-radius:14px;background:#14213D;min-width:0}.ph img{position:relative;display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:10px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.strip .ph{flex:0 0 calc((100% - 24px)/3);aspect-ratio:3/2;scroll-snap-align:start;scroll-snap-stop:always}.strip.pion .ph{flex-basis:calc((100% - 48px)/5);aspect-ratio:2/3}.strip.top{margin-bottom:8px}
+.portret{cursor:zoom-in;display:block;width:100%;max-width:380px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:18px;margin:0 auto 24px}
+.fcred{opacity:.75}
+.snav{display:none;justify-content:flex-end;gap:8px;margin-top:12px}.snav .btn{min-width:56px;padding-inline:0}
+@media(hover:hover) and (pointer:fine){.snav{display:flex}}
+@media(max-width:900px){.phrow{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:32px;gap:12px;overscroll-behavior-x:contain}
+.phrow .ph,.strip .ph{flex:0 0 100%;width:100%;height:auto;aspect-ratio:3/2;scroll-snap-align:start;scroll-snap-stop:always}.strip.pion .ph{flex-basis:100%;width:100%;aspect-ratio:2/3}.strip{margin-top:32px}.portret{max-width:300px}}
+@media(min-width:601px) and (max-width:900px){.phrow .ph,.strip .ph{flex-basis:calc((100% - 12px)/2);width:calc((100% - 12px)/2)}.strip.pion .ph{flex-basis:calc((100% - 24px)/3);width:calc((100% - 24px)/3)}}
+.lb{position:fixed;inset:0;z-index:100;background:#080C18;display:flex;align-items:center;touch-action:pan-x}
+.lb[hidden]{display:none}
+.lbt{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbt::-webkit-scrollbar{display:none}
+.lbt img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;padding:56px 0 64px;box-sizing:border-box}
+.lb button{position:absolute;z-index:1;border:1px solid #F7F5F04D;background:#14213DCC;color:#F7F5F0;border-radius:12px;width:48px;height:48px;font:500 22px/1 Inter,sans-serif;cursor:pointer}
+.lbx{top:calc(8px + env(safe-area-inset-top));right:12px}
+.lbp,.lbn{top:50%;margin-top:-24px;display:none}.lbp{left:12px}.lbn{right:12px}
+@media(hover:hover) and (pointer:fine){.lbp,.lbn{display:block}}
+.lbc{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#F7F5F0B3;font:500 14px Inter,sans-serif;pointer-events:none}
 </style>
 </head>
 <body>
@@ -356,6 +378,8 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 <p class="note">Cele ustalamy na cały rok, a&nbsp;po każdym sezonie podsumowujemy postępy i&nbsp;korygujemy plan.</p>
 </div>
 </div>
+<div class="strip poz top" role="group" aria-label="Zdjęcia z treningów i zawodów" tabindex="0"><span class="ph" style="background:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADQAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JQBfnBDpUOSl15QAgrwAA/pGpd6wMTM/f9CbyGzEMeBj38scy36bqPwRqrbDBdI/tTD5ERdGwmUH/uLsjMZ6QugvIBOCvhgYfITKlt+rZ3VWB82mOJhkM8w56rvuc2AFUnUicmnE6KalTRvDGgGqOSqAhgAAA) center/cover"><img style="object-position:70% 50%" src="img/foto/skok-start.webp" width="900" height="642" alt="Stanisław Stołowski w skoku przez przeszkodę na zawodach" loading="eager" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoUAA0APu1iqU2ppaQiMAgBMB2JQBOkH+BfMBRsOu6QJOK8kgAA/IvBIoUFHUqjGA5r7kVKJ1miyWQ4YWiSGsBeQ2H2gfHdw+KeCQrUjp9riY7ZSw874wiYS7PJRER28QPBcFjh6iQAAA==) center/cover"><img src="img/foto/trening-klus.webp" width="900" height="600" alt="Trening konia w kłusie na placu" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JZQDLLYuGz8tCrY4E1MkTCbAA/mzoAb7uoRiwDYDur2J+9e/rllFgAU9/64VaXGhSDua3J6v2uhDtbHyuB8QRVnGM0YYp8JyC54GexMX9RHLWp2/i4jFW9yJWUfxlpez2lCbpFx9IndLR1KDkAAAA) center/cover"><img src="img/foto/ujezdzenie-derka.webp" width="900" height="635" alt="Przejazd w ujeżdżeniu po dekoracji, koń w derce" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCw7Yw6lHbkMt1z7SFgAPz+/y3NCaoZWpUy30Rc1kExFT7kVeqbr47VjbuKKBiadBiIcZYoXZ6jxmPF9sDaKEzJmsPredwY0JwHO97Iccglij+VG8n2NdsKzUCyjwKZIdGWhA9cxtZf9SRhESFdcV6hVdGhC4FXyAAA) center/cover"><img src="img/foto/jaszkowo-dekoracja.webp" width="900" height="600" alt="Runda honorowa po dekoracji w hali w Jaszkowie, koń z rozetą" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JagCdMoMrZEZwvm2Wb6SY5JK9SAAA/gKII+FQthpvfFVxzDB8MYqir9vQdBdRlRCixl8wMdjRd0saHUQOophpcIXMVP3TPy1DW3vGKmJH4LL0GINLgR4PQ6VaO9osHowuvyo4seZrcsyMqKhzmQ0zEGIZUxO8EhzgAA==) center/cover"><img style="object-position:100% 50%" src="img/foto/skok-pzj.webp" width="900" height="570" alt="Stanisław Stołowski w skoku na zawodach w hali" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBadBCXYVkOeT60lIAD+01XkUqqkCusSFzi59fVr6WXotlfqyWCv1lsnzH/34b8PU8pDOwJRBecHkwWvPxopNh2hoFc9QqmHpjuR0Uf3cUbfhYfKHys5pKVAXHom+BwHgQgnTwIQhk+VMAA=) center/cover"><img style="object-position:0% 50%" src="img/foto/skok-gniady.webp" width="900" height="600" alt="Skok przez przeszkodę na zawodach" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQBadBCglopMhFBCDgAD+8dymwLdFSzYeQNsveiSZJJNuQmpMQfFiFl+h2Vrp6nj563BL7yAnpeNjEWykkF2Xy6rQeVNjJi3FJOmev7yBEA774ARKToL9t+jaCVEdR0YcrxY98XrhRFK7nw2w0lYBFwAAAA==) center/cover"><img style="object-position:30% 50%" src="img/foto/skok-kasztan.webp" width="900" height="600" alt="Skok przez przeszkodę na zawodach" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JQBABCXgZ4Uvmg5ldXJT8ieUAAP7wFpPHkpBsSSR/Y/dQ7e2+2uIQ6+hnvS1RbjOCzeO/PqN+j6rYHbzmUQJL+DyjTTNjYj6GrZiBT0fij9tZboGaooBheCzDleuO6zLbc+Nc1xBKzIlT5ZHgNEIK1rk/GgAA) center/cover"><img src="img/foto/skok-kasztan-2.webp" width="900" height="600" alt="Skok przez przeszkodę na zawodach" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOmUABcV+qTrUMWr2AA/p71blpaApg5+vnpBaJL6yf+hpunVKJ6g/bbXHoPLhUci+xGR/3FNVjDNmEQ4sM1DzLiqHvh1VnXjKkTbf30tHcKzD08gPDPGpciQ0/X7pwqaxFPQHiwAAAA) center/cover"><img src="img/foto/skok-woda.webp" width="900" height="604" alt="Skok przez przeszkodę na zawodach" loading="lazy" decoding="async"></span></div><div class="snav"><button type="button" class="btn b2" data-s="-1" aria-label="Poprzednie zdjęcia">←</button><button type="button" class="btn b2" data-s="1" aria-label="Następne zdjęcia">→</button></div>
+
 <div class="grid4">
 <div class="card"><h3>Trening indywidualny</h3><p>Jazda z&nbsp;instruktorem nastawiona na konkretny cel: technika, przygotowanie do startu, praca nad problemem.</p><a href="#kontakt" data-temat="trening" data-goatcounter-click="cta-trening">Zapytaj o&nbsp;termin</a></div>
 <div class="card"><h3>Trening grupowy</h3><p>Trening w&nbsp;małej grupie jeźdźców na podobnym poziomie. Cel jest wspólny, a&nbsp;uwagi każda para dostaje osobno.</p><a href="#kontakt" data-temat="trening" data-goatcounter-click="cta-trening">Zapytaj o&nbsp;grupę</a></div>
@@ -441,6 +465,7 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 <button type="button" class="btn b2 more-btn" id="moreR" aria-expanded="false" aria-controls="rmed">Pokaż wszystkie wyniki (11)</button>
 </div>
 </div>
+<div class="strip pion" role="group" aria-label="Zdjęcia z zawodów i dekoracji" tabindex="0"><span class="ph" style="background:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JYgC7AAvyZ4gBJUAAAP5rm6vnPCrHXwTknlAWeReCL656fhcyLthuOxO57CQlQBHgiv8B0J8BW0xyFKgmz1B3ZZ/ziJU1r+10z9G3kf5bzKFUZAYAAA==) center/cover"><img src="img/foto/winner.webp" width="594" height="900" alt="Stanisław Stołowski z pucharem, na tablicy napis: The winner is Stanisław Stołowski, Don-Vito" loading="eager" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASoNABQAPu1iqU2ppaOiMAgBMB2JYwDE2CHc6y7LtQHAcvonhKgA/puDR+1s6MRwX+Uv0Yyv9udZC1G5Zpms/k9x7BP3MUzAlYm/ntlc+2SCuq4CONIGIAHrkjxkg9062ROx3tSnVlCSgAAA) center/cover"><img src="img/foto/dekoracja-szarfa.webp" width="606" height="900" alt="Dekoracja w ujeżdżeniu, Stanisław Stołowski z szarfą" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoPABQAPu1iqU2ppaOiMAgBMB2JZQCsIOZDMAbxbMq/ajvKE0AA9HYXaf6T5HvoGR38Q9pLf0pCjBiPMVKMNH4KywU4EUC5jrSkUmtrEFBddUmsgm1OUBg/2jEFX8/YuGoKmq4jFFfTmddtCXkQl2PDAAA=) center/cover"><img src="img/foto/ujezdzenie-puchar.webp" width="669" height="900" alt="Stanisław Stołowski z pucharem i rozetą na koniu" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JZACdABKKz7bEZEd5+AD+yKaCsR7tF6+3hqnuLoRIETRNIVnXXghF07QiMlzD8kDtD0ir7acPgT9/1LU/NQpC5rXXYX3mWmmXpLph7mhBGFqIxKpBQOxKACuJDYwQAAA=) center/cover"><img src="img/foto/puchar-medal.webp" width="600" height="900" alt="Stanisław Stołowski z pucharem i medalem na koniu" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JZwDCgCBXy+mkW1JKAAD+ygK6ujvCFI0SoJrXc207XUV7n5i19VshyP0XPGF6P6liZVadQ4NNHZw4KvZsbsrZBSK4eM8GlAb3M+V5sx9zBMba1u9hbuT9KWWwAA==) center/cover"><img src="img/foto/jaszkowo-galop.webp" width="600" height="900" alt="Ujeżdżenie w hali w Jaszkowie, galop" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JaQAAXeaz9Tkk/3QgbLAA/tgp9gcN9fP86XJDz55D+Ziueks/++EykxLcdxne9V2NHWzOG86G+rogEFobGvdiaHqWufA0uJ8DCMa7im2C//+oMlq070NtgqWxD8X1EAAAAA==) center/cover"><img src="img/foto/jaszkowo-portret.webp" width="600" height="900" alt="Stanisław Stołowski na koniu w hali w Jaszkowie, zdjęcie czarno-białe" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoNABQAPu1iqU2ppaOiMAgBMB2JQBdgBC1zN2xyqV83UT9EAAD+5xohnGP3Jzz2X6BPhH2RkiJ4DAfCVhnyZzmY+h5CTUoaH14wh/OxiYfqpVK7BE8mnXpu360DmMdKk7QS4Pvbme2PNzievaWuIQEA6eKy8/LwVoS31aaf2rW2J9sajQZAAAAA) center/cover"><img src="img/foto/jaszkowo-klus.webp" width="600" height="900" alt="Ujeżdżenie w hali w Jaszkowie, kłus" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JQBe6A7GK28d0+bNMoAD+1FNhuVxQW0PjKIX3P7/MhhWdeWrnj0brtG62ocIvS6CK9a/hKwbShMCm61IuiyzNlPfp5WCdBzXhojju2i/miVXBpQGSfQUrNQKx7wAA) center/cover"><img src="img/foto/rozeta.webp" width="600" height="900" alt="Stanisław Stołowski po dekoracji, koń z rozetą" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoNABQAPu1iqU2ppaOiMAgBMB2JQBOgMYxdvE0DdEhSZtanx6YAAP7tcHS3rUi4elmNV8Q1pbGG44T2n7uBTzC7ty+AEuFezrfgQRv2YApcVSNl8UmTd2R5GMSGQvQ8+pdOv4gNWq/pIvbShHvUilz81+010Z32EjNmcTp+QttHOnnnH0Yxdu68Ukpoz7H1s29e1qgAAAA=) center/cover"><img src="img/foto/skok-hala.webp" width="600" height="900" alt="Skok przez przeszkodę na zawodach" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoNABQAPu1iqU2ppaOiMAgBMB2JQBWGUABp9BLKbVMDCRn7LSQAAP7hiMkaPlX5DHSDuofN6JU7I5hQlydUvBA75VZh1+g1wvvzVAxz4AmFHK6sQ3g5sPFil7TrftQRCiTPB9RJj4JBI1RrMSxVEV6ZsAAAAA==) center/cover"><img src="img/foto/skok-hala-2.webp" width="600" height="900" alt="Skok przez przeszkodę na zawodach" loading="lazy" decoding="async"></span><span class="ph" style="background:url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JZQC7ACG1fSqOgZyYpr/gAP7tSLbCAaMzcV6Q05DiudIizw4GK4GHLQC6dZjkrHZT1hAjJosoR3v8Hc2FwP/a+wYwVCVLcToygmKQBO1AQIoZ2GHCcUZ2zViHdSd9f59KSgAA) center/cover"><img src="img/foto/trening-stepa.webp" width="599" height="900" alt="Stanisław Stołowski na koniu podczas treningu" loading="lazy" decoding="async"></span></div><div class="snav"><button type="button" class="btn b2" data-s="-1" aria-label="Poprzednie zdjęcia">←</button><button type="button" class="btn b2" data-s="1" aria-label="Następne zdjęcia">→</button></div>
 </div>
 </section>
 
@@ -492,6 +517,7 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 <h2 id="h-o">Stanisław Stołowski – trener i&nbsp;inżynier</h2>
 <div class="about">
 <div>
+<img class="portret" src="img/foto/portret.webp" width="755" height="1000" alt="Stanisław Stołowski" loading="lazy" decoding="async">
 <p>W&nbsp;jeździectwie od lat przygotowuję pary koń–jeździec do startów i&nbsp;układam indywidualne plany rozwoju. Zawodowo zajmuję się logistyką: projektuję procesy i&nbsp;magazyny, liczę czasy pracy metodą MTM i&nbsp;szukam miejsc, gdzie da się działać sprawniej.</p>
 <p>Tak samo pracuję przy treningu i&nbsp;przy aplikacjach: najpierw patrzę, jak jest teraz, potem układam plan, wdrażam go i&nbsp;sprawdzam efekt.</p>
 </div>
@@ -571,6 +597,7 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 <footer>
 <div class="wrap"><div class="flockrow"><span class="flab">Projekt i wykonanie</span><a class="logo flock" href="#" aria-label="EQUIX Stanisław Stołowski – strona główna">EQUI<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#krzyzak"/></svg><span class="who" aria-hidden="true">Stanisław<br>Stołowski</span></a></div>
 <span>© 2026&nbsp;Equix Stanisław Stołowski · ul. Katarzyńska 137, 62-006 Gruszczyn · NIP 7773204599&nbsp;· <button type="button" class="linkbtn" data-reveal="tel" data-goatcounter-click="klik-telefon">Pokaż telefon</button></span>
+<span class="fcred">Zdjęcia: Foto Basta, faraa (CH Jaszkowo), M&amp;R Photo, M.&nbsp;Kubiak i&nbsp;fotografowie podpisani na zdjęciach.</span>
 <span><a href="polityka.html">Polityka prywatności</a></span>
 </div>
 </footer>
@@ -620,7 +647,7 @@ document.querySelectorAll('input[name="temat-wybor"]').forEach(r=>r.addEventList
 if(new URLSearchParams(location.search).get('temat')==='aplikacja')setTemat('aplikacja');
 document.querySelectorAll('[data-temat]').forEach(a=>a.addEventListener('click',()=>setTemat(a.dataset.temat)));
 const f=document.getElementById('f'),st=document.getElementById('status');
-const live=/(^|\.)equix\.pl$/.test(location.hostname);
+const live=/(^|\.)equix\.pl$/.test(location.hostname),fT0=Date.now();
 const kont=v=>{v=v.trim();if(!v)return'Podaj e-mail albo numer telefonu.';
   if(v.includes('@'))return/^[^\s@]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v)&&!/\.\./.test(v)||'Sprawdź adres e-mail, np. jan.kowalski@gmail.com.';
   if(!/^\+?[\d\s()-]+$/.test(v))return'Wpisz e-mail albo sam numer telefonu.';
@@ -636,9 +663,13 @@ f.addEventListener('submit',async e=>{
   // ochrona przed botami: wypełnione ukryte pole = bot, udajemy sukces
   if(f.elements['pole-bot'].value){f.reset();st.className='ok';st.textContent='Dziękuję, wiadomość wysłana.';return}
   if(!live){st.textContent='To podgląd strony – formularz zacznie wysyłać wiadomości po publikacji na equix.pl. Do tego czasu napisz e-mail albo zadzwoń – przyciski są obok.';return}
-  try{const r=await fetch('kontakt.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+  try{const r=await fetch('kontakt.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:(()=>{const q=new URLSearchParams(new FormData(f));q.set('ms',Date.now()-fT0);return q.toString()})()});
     const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;window.goatcounter?.count?.({path:'formularz-wyslany-'+document.getElementById('temat').value,event:true});f.reset();setTemat('trening');st.className='ok';st.textContent='Dziękuję, wiadomość wysłana. Odpowiem najszybciej, jak to możliwe.'}
-  catch{st.textContent='Nie udało się wysłać. Napisz e-mail albo zadzwoń – przyciski są obok formularza.'}
+  catch{// przy błędzie: gotowy SMS z treścią zgłoszenia i telefon
+    const tel=dek('tel').replace(/\s/g,''),fd=new FormData(f),tm=document.getElementById('temat'),
+      txt=['Zapytanie z equix.pl – '+tm.options[tm.selectedIndex].text,fd.get('imie'),fd.get('kontakt'),...['poziom','cel','miejsce','czego','osoby','zakres','skala'].map(k=>fd.get(k)).filter(Boolean),fd.get('wiadomosc')].filter(Boolean).join('\n'),
+      a=(h,t)=>Object.assign(document.createElement('a'),{href:h,textContent:t});
+    st.replaceChildren('Nie udało się wysłać. ',a('sms:'+tel+'?&body='+encodeURIComponent(txt),'Wyślij to samo SMS-em'),' albo zadzwoń: ',a('tel:'+tel,dek('tel')),'.')}
 });
 }
 </script>
@@ -664,11 +695,33 @@ document.querySelectorAll('section.band').forEach(sec=>{const h=document.getElem
 // 4. kroki po kolei
 once(document.querySelectorAll('.steps4'),ol=>{[...ol.children].forEach((li,i)=>setTimeout(()=>li.classList.add('lit'),rm?0:250+i*550))},.5);}
 </script>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Zdjęcia"><div class="lbt" id="lbt"></div><button type="button" class="lbx" aria-label="Zamknij">✕</button><button type="button" class="lbp" aria-label="Poprzednie zdjęcie">←</button><button type="button" class="lbn" aria-label="Następne zdjęcie">→</button><div class="lbc" id="lbc" aria-live="polite"></div></div>
 <script>
 {const bar=document.getElementById('cbar');if(bar){
 let wasR=false,hf=0,prevP=false;const pils=document.querySelectorAll('.pillars .pil'),acts=pils[pils.length-1],quick=document.querySelector('#kontakt .quick');
 function upd(){const past=acts?acts.getBoundingClientRect().bottom<innerHeight-bar.offsetHeight-12:scrollY>300;const target=innerHeight-bar.offsetHeight+parseFloat(getComputedStyle(bar).paddingTop);const reached=quick&&quick.getBoundingClientRect().top<=target;const on=past&&!reached;if(past!==prevP&&!reached&&!wasR)bar.classList.add('anim');else if(reached||wasR)bar.classList.remove('anim');prevP=past;if(reached||(wasR&&on)){bar.classList.add('hand');cancelAnimationFrame(hf);hf=requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!bar.dataset.r)bar.classList.remove('hand')}))}bar.dataset.r=reached?'1':'';wasR=!!reached;bar.classList.toggle('on',on);bar.inert=!on}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}}
+{document.querySelectorAll('.snav button').forEach(b=>b.addEventListener('click',()=>{const sp=b.parentNode.previousElementSibling;sp.scrollBy({left:b.dataset.s*sp.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}))}
+{// podgląd zdjęć: przesuwanie w bok, zamykanie gestem w górę lub w dół
+const lb=document.getElementById('lb'),t=document.getElementById('lbt'),c=document.getElementById('lbc');let opener=null,n=0;
+const cur=()=>Math.round(t.scrollLeft/t.clientWidth),upd=()=>{c.textContent=(cur()+1)+' / '+n},go=d=>t.scrollTo({left:(cur()+d)*t.clientWidth});
+const close=()=>{lb.hidden=true;document.documentElement.style.overflow='';t.style.transform='';lb.style.background='';opener&&opener.focus()};
+const open=(imgs,i)=>{opener=imgs[i];n=imgs.length;t.replaceChildren(...imgs.map(im=>Object.assign(new Image(),{src:im.currentSrc||im.src,alt:im.alt,decoding:'async'})));
+ lb.hidden=false;document.documentElement.style.overflow='hidden';t.scrollLeft=i*t.clientWidth;upd();lb.querySelector('.lbx').focus()};
+[...document.querySelectorAll('.phrow,.strip'),...document.querySelectorAll('.portret')].forEach(g=>{const imgs=g.tagName==='IMG'?[g]:[...g.querySelectorAll('img')];imgs.forEach((im,i)=>{im.tabIndex=0;im.setAttribute('role','button');
+ im.addEventListener('click',()=>open(imgs,i));im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(imgs,i)}})})});
+t.addEventListener('scroll',upd,{passive:true});
+lb.querySelector('.lbx').onclick=close;lb.querySelector('.lbp').onclick=()=>go(-1);lb.querySelector('.lbn').onclick=()=>go(1);
+lb.addEventListener('keydown',e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='Tab'){const b=[...lb.querySelectorAll('button')].filter(x=>x.offsetParent);const f=b[0],l=b[b.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});
+let sx=0,sy=0,dy=0,mode=0;
+t.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;dy=0;mode=0},{passive:true});
+t.addEventListener('touchmove',e=>{const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;if(!mode&&Math.hypot(x,y)>10)mode=Math.abs(y)>Math.abs(x)?2:1;
+ if(mode===2){e.preventDefault();dy=y;t.style.transform='translateY('+y+'px)';lb.style.background='rgba(8,12,24,'+Math.max(.3,.94-Math.abs(y)/500)+')'}},{passive:false});
+t.addEventListener('touchend',()=>{if(mode===2){if(Math.abs(dy)>90)close();else{t.style.transition='transform .2s';t.style.transform='';lb.style.background='';setTimeout(()=>t.style.transition='',220)}}mode=0});
+t.addEventListener('click',e=>{if(e.target===t)close()});
+}
+// po wczytaniu strony dociągnij resztę zdjęć galerii, żeby przesuwanie było płynne
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.strip img[loading=lazy]').forEach(i=>i.loading='eager'),1500));
 </script>
 </body>
 </html>

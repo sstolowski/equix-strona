@@ -22,6 +22,8 @@ $od = filter_var($cfg['od'] ?? '', FILTER_VALIDATE_EMAIL) ? $cfg['od'] : $domysl
 
 // bot wypełnił ukryte pole – udajemy sukces, nic nie wysyłamy
 if (!empty($_POST['pole-bot'])) koniec(true);
+// wysłane szybciej niż 3 s od otwarcia strony (albo bez pomiaru) – bot, udajemy sukces
+if ((int)($_POST['ms'] ?? 0) < 3000) koniec(true);
 
 // prosty limit: najwyżej 5 wysłanych wiadomości z jednego adresu IP na godzinę (nieudane próby się nie liczą)
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
@@ -45,14 +47,23 @@ if ($imie === '' || $kontakt === '') koniec(false, 400);
 if ($temat === 'Inne' && mb_strlen($wiad) < 6) koniec(false, 400);
 
 $pytania = ['poziom' => 'Poziom', 'cel' => 'Cel', 'miejsce' => 'Miejsce', 'czego' => 'Czego dotyczy', 'osoby' => 'Ile osób', 'zakres' => 'Zakres', 'skala' => 'Skala'];
-$tresc = "Temat: $temat\nImię i nazwisko: $imie\nE-mail lub telefon: $kontakt\n";
-foreach ($pytania as $k => $etykieta) { $v = pole($k, 80); if ($v !== '') $tresc .= "$etykieta: $v\n"; }
-$tresc .= "\nWiadomość:\n" . ($wiad !== '' ? $wiad : '(brak)') . "\n\n--\nWysłano z formularza na equix.pl\n";
+$h = fn($t) => htmlspecialchars($t, ENT_QUOTES, 'UTF-8');
+$wiersze = ['Temat' => $temat, 'Imię i nazwisko' => $imie, 'E-mail lub telefon' => $kontakt];
+foreach ($pytania as $k => $etykieta) { $v = pole($k, 80); if ($v !== '') $wiersze[$etykieta] = $v; }
+$tresc = '<div style="font:16px/1.5 -apple-system,Segoe UI,Arial,sans-serif;color:#14213D">';
+foreach ($wiersze as $k => $v) $tresc .= '<b>' . $h($k) . ':</b> ' . $h($v) . '<br>';
+if ($wiad !== '') $tresc .= '<p><b>Wiadomość:</b><br>' . nl2br($h($wiad)) . '</p>';
+// przyciski do szybkiej odpowiedzi: telefon → Zadzwoń i SMS, e-mail → Odpowiedz
+$btn = fn($href, $txt) => '<a href="' . $h($href) . '" style="display:inline-block;margin:16px 8px 0 0;padding:10px 18px;border-radius:10px;background:#5CC4A4;color:#14213D;font-weight:700;text-decoration:none">' . $txt . '</a>';
+$cyfry = preg_replace('/[^\d+]/', '', $kontakt);
+if (filter_var($kontakt, FILTER_VALIDATE_EMAIL)) $tresc .= '<div>' . $btn('mailto:' . $kontakt, 'Odpowiedz') . '</div>';
+elseif (strlen(preg_replace('/\D/', '', $cyfry)) >= 9) $tresc .= '<div>' . $btn('tel:' . $cyfry, 'Zadzwoń') . $btn('sms:' . $cyfry, 'SMS') . '</div>';
+$tresc .= '<p style="color:#8A93A6;font-size:13px">Wysłano z formularza na equix.pl</p></div>';
 
 $naglowki = [
   'From: EQUIX formularz <' . $od . '>',
-  'Content-Type: text/plain; charset=UTF-8',
-  'Content-Transfer-Encoding: 8bit',
+  'Content-Type: text/html; charset=UTF-8',
+  'Content-Transfer-Encoding: base64',
 ];
 if (filter_var($kontakt, FILTER_VALIDATE_EMAIL)) $naglowki[] = 'Reply-To: ' . $kontakt;
 
@@ -70,7 +81,7 @@ function smtpWyslij($cfg, $od, $do, $tytul, $tresc, $naglowki) {
      && $kmd('MAIL FROM:<' . $od . '>', 250) && $kmd('RCPT TO:<' . $do . '>', 250) && $kmd('DATA', 354);
   if ($ok) {
     $wiad = 'To: <' . $do . ">\r\n" . 'Subject: ' . $tytul . "\r\n" . 'Date: ' . date('r') . "\r\n" . 'MIME-Version: 1.0' . "\r\n" . implode("\r\n", $naglowki) . "\r\n\r\n";
-    $wiad .= preg_replace('/^\./m', '..', str_replace(["\r\n", "\n"], ["\n", "\r\n"], $tresc));
+    $wiad .= rtrim(chunk_split(base64_encode($tresc), 76, "\r\n"));
     $ok = $kmd($wiad . "\r\n.", 250);
   }
   @fwrite($s, "QUIT\r\n"); fclose($s);

@@ -46,7 +46,7 @@ $wiad = pole('wiadomosc', 5000);
 if ($imie === '' || $kontakt === '') koniec(false, 400);
 if ($temat === 'Inne' && mb_strlen($wiad) < 6) koniec(false, 400);
 
-$pytania = ['poziom' => 'Poziom', 'cel' => 'Cel', 'miejsce' => 'Miejsce', 'czego' => 'Czego dotyczy', 'osoby' => 'Ile osób', 'zakres' => 'Zakres', 'skala' => 'Skala'];
+$pytania = ['poziom' => 'Poziom', 'cel' => 'Cel', 'miejsce' => 'Miejsce', 'czego' => 'Czego dotyczy', 'osoby' => 'Ile osób', 'termin-a' => 'Kiedy zacząć', 'zakres' => 'Zakres', 'skala' => 'Skala', 'termin-e' => 'Kiedy zacząć'];
 $h = fn($t) => htmlspecialchars($t, ENT_QUOTES, 'UTF-8');
 $wiersze = ['Temat' => $temat, 'Imię i nazwisko' => $imie, 'E-mail lub telefon' => $kontakt];
 foreach ($pytania as $k => $etykieta) { $v = pole($k, 80); if ($v !== '') $wiersze[$etykieta] = $v; }

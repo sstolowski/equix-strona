@@ -116,7 +116,7 @@ header{position:sticky;top:0;z-index:10;background:var(--navy);color:var(--ecru)
 .pil::before{height:10px}
 .pil{--hc:var(--c)}.pil:first-child{--hc:#3FBF95}
 .pil.on,.pil:hover{transform:translateY(-6px) scale(1.02);border-color:var(--hc);box-shadow:0 0 0 3px var(--hc),0 0 48px color-mix(in srgb,var(--hc) 75%,transparent),0 22px 44px #0008}
-.pil.on::before,.pil:hover::before{height:14px}
+.pil.on::before,.pil:hover::before{height:14px}.pil.on,.pil:hover{background:linear-gradient(var(--hc) 0 18px,var(--card) 18px) border-box;background-color:var(--hc)}
 .pillars.has-on .pil:not(.on){transform:scale(.97)}
 
 
@@ -281,7 +281,7 @@ h2.sbar.in::after{width:112px;visibility:visible}
 fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{display:none}fieldset.qs legend{padding:0;margin-bottom:8px;font-size:15px;font-weight:600;color:#F7F5F0}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opt{position:relative;display:block;margin:0;cursor:pointer}.opt input{position:absolute;opacity:0;width:1px;height:1px}
-.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;border:1.5px solid #F7F5F040;border-radius:10px;background:#FFFFFF0A;color:#F7F5F0;font-size:14px;font-weight:500;line-height:1.25;transition:background .15s,border-color .15s,color .15s}
+.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 10px;border:1.5px solid #F7F5F040;border-radius:10px;background:#FFFFFF0A;color:#F7F5F0;font-size:14px;font-weight:500;line-height:1.25;transition:background .15s,border-color .15s,color .15s}
 .opt:hover span{border-color:#F7F5F080}.opt input:checked+span{background:#5CC4A4;border-color:#5CC4A4;color:#0E1730;font-weight:600}
 .opt input:focus-visible+span{outline:2px solid #5CC4A4;outline-offset:2px}
 @media(max-width:600px){.contact button.mail{display:none}.contact .quick{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;grid-column:1/-1;margin-top:18px}.contact .quick>*{width:100%;margin:0!important;min-height:48px;font-size:15px!important}.contact .quick .b1,.contact .quick>a.shown{background:#5CC4A4;color:#0E1730;border-color:#5CC4A4;grid-column:auto!important;display:inline-flex;align-items:center;justify-content:center}.contact .quick .b2{background:transparent;color:#F7F5F0;border:1.5px solid #F7F5F066}
@@ -450,10 +450,10 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 </div>
 <div>
 <ul class="rlist" id="rmed">
-<li><span class="m b"></span><b>2026</b> Mistrzostwa Wielkopolski w&nbsp;ujeżdżeniu, kategoria Open – brąz, Baborówko</li>
-<li><span class="m z"></span><b>2026</b> Halowe Mistrzostwa Wielkopolski w&nbsp;skokach przez przeszkody, kategoria Business – złoto, Krajkowo</li>
 <li><span class="m s"></span><b>2026</b> Halowy Puchar Wielkopolski w&nbsp;ujeżdżeniu, kategoria Open – srebro, Jaszkowo</li>
+<li><span class="m z"></span><b>2026</b> Halowe Mistrzostwa Wielkopolski w&nbsp;skokach przez przeszkody, kategoria Business – złoto, Krajkowo</li>
 <li><span class="m" style="background:var(--acc)"></span><b>2026</b> Mistrzostwa Polski w&nbsp;skokach przez przeszkody, kategoria Business – 4.&nbsp;miejsce, Jaszkowo</li>
+<li><span class="m b"></span><b>2026</b> Mistrzostwa Wielkopolski w&nbsp;ujeżdżeniu, kategoria Open – brąz, Baborówko</li>
 <li><span class="m z"></span><b>2022</b> Mistrzostwa Wielkopolski w&nbsp;ujeżdżeniu, kategoria Amator – złoto, Racot</li>
 <li><span class="m z"></span><b>2019</b> Akademickie Mistrzostwa Polski, ujeżdżenie – złoto, Radzionków</li>
 <li><span class="m z"></span><b>2018</b> Akademickie Mistrzostwa Polski, ujeżdżenie – złoto, Radzionków</li>
@@ -499,7 +499,7 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 <div class="card"><h3>Obsada i&nbsp;wyposażenie</h3><p>Liczba pracowników bezpośrednich i&nbsp;pośrednich, transport wewnętrzny, sprzęt i&nbsp;lista nakładów (Capex).</p></div>
 <div class="card"><h3>Usprawnienia i&nbsp;automatyzacja</h3><p>Co da się uprościć albo zautomatyzować. Narzędzia AI, które przyspieszają analizę danych i&nbsp;raporty.</p></div>
 <div class="card"><h3>Analiza danych klienta</h3><p>Porządkuję dane o&nbsp;asortymencie, wolumenach i&nbsp;zamówieniach i&nbsp;sprawdzam, co z&nbsp;nich wynika dla procesu.</p></div>
-<div class="card"><h3>Oferta i&nbsp;prezentacja</h3><p>Koncepcja, warianty i&nbsp;koszty zebrane w&nbsp;dokumencie, który można przedstawić zarządowi.</p></div>
+<div class="card"><h3>Oferta<br>i&nbsp;prezentacja</h3><p>Koncepcja, warianty i&nbsp;koszty zebrane w&nbsp;dokumencie, który można przedstawić zarządowi.</p></div>
 </div>
 <ol class="steps4">
 <li><b>Dane</b> Wolumeny, asortyment, zamówienia i&nbsp;obecny układ.</li>
@@ -569,9 +569,9 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 <fieldset class="qs" data-dla="trening"><legend>Cel</legend><div class="opts"><label class="opt"><input type="radio" name="cel" value="Skoki"><span>Skoki</span></label><label class="opt"><input type="radio" name="cel" value="Ujeżdżenie"><span>Ujeżdżenie</span></label><label class="opt"><input type="radio" name="cel" value="Trening konia"><span>Trening konia</span></label><label class="opt"><input type="radio" name="cel" value="Zakup konia"><span>Zakup konia</span></label></div></fieldset>
 <fieldset class="qs" data-dla="trening"><legend>Miejsce</legend><div class="opts"><label class="opt"><input type="radio" name="miejsce" value="Gruszczyn"><span>Gruszczyn</span></label><label class="opt"><input type="radio" name="miejsce" value="Inny obiekt pod Poznaniem"><span>Inny obiekt pod Poznaniem</span></label><label class="opt"><input type="radio" name="miejsce" value="Moja stajnia"><span>Moja stajnia</span></label><label class="opt"><input type="radio" name="miejsce" value="Jeszcze nie wiem"><span>Jeszcze nie wiem</span></label></div></fieldset>
 <fieldset class="qs" data-dla="aplikacja" hidden><legend>Czego dotyczy</legend><div class="opts"><label class="opt"><input type="radio" name="czego" value="Grafik stajni"><span>Grafik stajni</span></label><label class="opt"><input type="radio" name="czego" value="Zapisy i formularze"><span>Zapisy i formularze</span></label><label class="opt"><input type="radio" name="czego" value="Raporty i zestawienia"><span>Raporty i zestawienia</span></label><label class="opt"><input type="radio" name="czego" value="Inne"><span>Inne</span></label></div></fieldset>
-<fieldset class="qs" data-dla="aplikacja" hidden><legend>Ile osób będzie korzystać</legend><div class="opts"><label class="opt"><input type="radio" name="osoby" value="1–5"><span>1–5</span></label><label class="opt"><input type="radio" name="osoby" value="6–20"><span>6–20</span></label><label class="opt"><input type="radio" name="osoby" value="21–50"><span>21–50</span></label><label class="opt"><input type="radio" name="osoby" value="Ponad 50"><span>Ponad 50</span></label></div></fieldset>
+<fieldset class="qs" data-dla="aplikacja" hidden><legend>Ile osób będzie korzystać</legend><div class="opts"><label class="opt"><input type="radio" name="osoby" value="1–5"><span>1–5</span></label><label class="opt"><input type="radio" name="osoby" value="6–20"><span>6–20</span></label><label class="opt"><input type="radio" name="osoby" value="21–50"><span>21–50</span></label><label class="opt"><input type="radio" name="osoby" value="Ponad 50"><span>Ponad 50</span></label></div></fieldset><fieldset class="qs" data-dla="aplikacja" hidden><legend>Kiedy chcesz zacząć</legend><div class="opts"><label class="opt"><input type="radio" name="termin-a" value="Jak najszybciej"><span>Jak najszybciej</span></label><label class="opt"><input type="radio" name="termin-a" value="W ciągu 1–3 miesięcy"><span>W ciągu 1–3 miesięcy</span></label><label class="opt"><input type="radio" name="termin-a" value="Później"><span>Później</span></label><label class="opt"><input type="radio" name="termin-a" value="Jeszcze nie wiem"><span>Jeszcze nie wiem</span></label></div></fieldset>
 <fieldset class="qs" data-dla="engineering" hidden><legend>Zakres</legend><div class="opts"><label class="opt"><input type="radio" name="zakres" value="Nowy magazyn"><span>Nowy magazyn</span></label><label class="opt"><input type="radio" name="zakres" value="Przebudowa magazynu"><span>Przebudowa magazynu</span></label><label class="opt"><input type="radio" name="zakres" value="Procesy i czasy pracy"><span>Procesy i czasy pracy</span></label><label class="opt"><input type="radio" name="zakres" value="Inne"><span>Inne</span></label></div></fieldset>
-<fieldset class="qs" data-dla="engineering" hidden><legend>Skala</legend><div class="opts"><label class="opt"><input type="radio" name="skala" value="Do 30 osób"><span>Do 30 osób</span></label><label class="opt"><input type="radio" name="skala" value="30–100 osób"><span>30–100 osób</span></label><label class="opt"><input type="radio" name="skala" value="100–500 osób"><span>100–500 osób</span></label><label class="opt"><input type="radio" name="skala" value="Ponad 500 osób"><span>Ponad 500 osób</span></label></div></fieldset>
+<fieldset class="qs" data-dla="engineering" hidden><legend>Skala</legend><div class="opts"><label class="opt"><input type="radio" name="skala" value="Do 30 osób"><span>Do 30 osób</span></label><label class="opt"><input type="radio" name="skala" value="30–100 osób"><span>30–100 osób</span></label><label class="opt"><input type="radio" name="skala" value="100–500 osób"><span>100–500 osób</span></label><label class="opt"><input type="radio" name="skala" value="Ponad 500 osób"><span>Ponad 500 osób</span></label></div></fieldset><fieldset class="qs" data-dla="engineering" hidden><legend>Kiedy chcesz zacząć</legend><div class="opts"><label class="opt"><input type="radio" name="termin-e" value="Jak najszybciej"><span>Jak najszybciej</span></label><label class="opt"><input type="radio" name="termin-e" value="W ciągu 1–3 miesięcy"><span>W ciągu 1–3 miesięcy</span></label><label class="opt"><input type="radio" name="termin-e" value="Później"><span>Później</span></label><label class="opt"><input type="radio" name="termin-e" value="Jeszcze nie wiem"><span>Jeszcze nie wiem</span></label></div></fieldset>
 
 <div class="field"><label for="imie">Imię i nazwisko</label><input id="imie" aria-describedby="e-imie" name="imie" autocomplete="name" required><span class="err" id="e-imie"></span></div>
 <div class="field"><label for="email">E-mail lub numer telefonu</label><input id="email" aria-describedby="e-email" name="kontakt" type="text" inputmode="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
@@ -667,7 +667,7 @@ f.addEventListener('submit',async e=>{
     const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;window.goatcounter?.count?.({path:'formularz-wyslany-'+document.getElementById('temat').value,event:true});f.reset();setTemat('trening');st.className='ok';st.textContent='Dziękuję, wiadomość wysłana. Odpowiem najszybciej, jak to możliwe.'}
   catch{// przy błędzie: gotowy SMS z treścią zgłoszenia i telefon
     const tel=dek('tel').replace(/\s/g,''),fd=new FormData(f),tm=document.getElementById('temat'),
-      txt=['Zapytanie z equix.pl – '+tm.options[tm.selectedIndex].text,fd.get('imie'),fd.get('kontakt'),...['poziom','cel','miejsce','czego','osoby','zakres','skala'].map(k=>fd.get(k)).filter(Boolean),fd.get('wiadomosc')].filter(Boolean).join('\n'),
+      txt=['Zapytanie z equix.pl – '+tm.options[tm.selectedIndex].text,fd.get('imie'),fd.get('kontakt'),...['poziom','cel','miejsce','czego','osoby','termin-a','zakres','skala','termin-e'].map(k=>fd.get(k)).filter(Boolean),fd.get('wiadomosc')].filter(Boolean).join('\n'),
       a=(h,t)=>Object.assign(document.createElement('a'),{href:h,textContent:t});
     st.replaceChildren('Nie udało się wysłać. ',a('sms:'+tel+'?&body='+encodeURIComponent(txt),'Wyślij to samo SMS-em'),' albo zadzwoń: ',a('tel:'+tel,dek('tel')),'.')}
 });

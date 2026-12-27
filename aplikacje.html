@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafik stajni i&nbsp;aplikacja trenera – jak działają | EQUIX</title>
+<meta name="claude:search" content="Podstrona witryny EQUIX z opisem funkcji dwóch aplikacji jeździeckich: grafiku stajni i narzędzia trenera. Pokazuje ekrany na przykładowych danych: plan dnia, asystent, sekcje, tablica na telewizor, rozliczenia.">
+<meta name="description" content="Zobacz, jak działa grafik stajni: plan dnia i tygodnia, dopisywanie jazd jednym zdaniem, limity koni, dyżury, tablica na telewizorze i podsumowania. Do tego aplikacja trenera.">
+<meta name="theme-color" content="#14213D">
+<meta property="og:title" content="Grafik stajni i aplikacja trenera – jak działają">
+<meta property="og:description" content="Funkcje pokazane na ekranach z przykładowymi danymi.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://equix.pl/aplikacje.html"><meta property="og:image" content="https://equix.pl/og.png"><meta property="og:locale" content="pl_PL">
+<link rel="canonical" href="https://equix.pl/aplikacje.html">
+<script>
+// Statystyki GoatCounter (bez cookies) – liczą tylko na equix.pl, nie w podglądzie.
+if(/(^|\.)equix\.pl$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://equix.goatcounter.com/count';document.head.appendChild(g)}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F0,#0B1222);--ink:light-dark(#14213D,#EEF0F4);--muted:light-dark(#4A4F57,#B7BDC8);--card:light-dark(#FFFFFF,#16223F);--line:light-dark(#E2DED3,#26345A);--navy:#14213D;--band:light-dark(#14213D,#1A2C52);--ecru:#F7F5F0;--acc:light-dark(#1F6F5C,#5CC4A4);--acc2:#5CC4A4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4vw,48px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:62ch}.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,112px) 0}.dark{background:var(--band);color:var(--ecru)}.dark p{color:#C9CFDA}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}.b1{background:var(--acc);color:light-dark(#fff,#14213D)}.dark .b1{background:var(--acc2);color:var(--navy)}.b2{border-color:currentColor;color:inherit;background:none;cursor:pointer}.b1{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:3px}
+.dark,.hero,header,footer,form{--focus:#5CC4A4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:var(--ecru)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:inline-flex;align-items:baseline;color:var(--ecru);text-decoration:none;font:700 24px "Space Grotesk",sans-serif;letter-spacing:.06em}
+.logo svg{width:.8em;height:.8em;margin-left:.03em;position:relative;top:.05em}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ecru);text-decoration:none;font-weight:500;white-space:nowrap;background:linear-gradient(var(--acc2),var(--acc2)) no-repeat 12px calc(100% - 8px)/0 2px;transition:background-size .2s}
+.links a:hover{background-size:calc(100% - 24px) 2px}
+.menu{display:none;min-height:44px;min-width:44px;background:none;border:2px solid #ffffff55;border-radius:10px;color:var(--ecru);font:600 15px Inter,sans-serif}
+@media(max-width:1000px){.menu{display:block}.links{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:#0E1730;border-top:1px solid #2C3D66;box-shadow:0 18px 30px #0009;padding:8px max(5vw,16px) 20px}.links.open{display:flex}}
+
+
+.top{background:var(--band);color:var(--ecru);padding:56px 0 0}
+.top h1{font-size:clamp(38px,5.4vw,68px);max-width:17ch}
+.top .lead{margin-top:20px;font-size:19px;color:#C9CFDA}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 44px}
+.top .b1{background:var(--acc2);color:var(--navy)}
+.top::after{content:"";display:block;height:90px;margin-top:-90px;background:var(--bg)}
+.top .win{position:relative;z-index:1}
+.sample{margin-top:14px;font-size:14px;color:var(--muted);max-width:none}
+.win,.phone,.mini{color-scheme:light;background:#fff;color:#14213D;font-size:14px;line-height:1.4}
+.win p,.phone p,.mini p{color:inherit}
+.win{border-radius:16px;overflow:hidden;box-shadow:0 24px 54px #0005}
+.wbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;background:#0E1730;color:#F7F5F0;padding:12px 20px;font:700 16px "Space Grotesk",sans-serif}
+.wbar svg{width:20px;height:20px}.wbar small{margin-left:auto;font:500 13px Inter,sans-serif;color:#C9CFDA}
+.wsub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 20px;border-bottom:1px solid #E2DED3}
+.wsub strong{font:700 20px "Space Grotesk",sans-serif}.wsub span{color:#4A4F57}
+.seg{display:flex;margin-left:auto;border:1px solid #C9C4B6;border-radius:9px;overflow:hidden}.seg b,.seg i{padding:6px 14px;font-style:normal;font-weight:600}.seg b{background:#1F6F5C;color:#fff}
+.day{display:grid;grid-template-columns:56px repeat(3,minmax(0,1fr));gap:10px;padding:16px 20px 22px;background:#F7F5F0}
+.day .col{font-weight:600;grid-row:1}.day .hr{grid-column:1;color:#4A4F57;font-weight:600;font-variant-numeric:tabular-nums;padding-top:10px}
+.z{background:#fff;border:1px solid #DDD8CB;border-radius:11px;padding:10px 12px;grid-column:var(--col);grid-row:var(--row)}
+.z p{max-width:none}.zt{font-size:13px;color:#4A4F57;display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.z em,.chip{font-style:normal;font-weight:600;font-size:13px;background:#1F6F5C;color:#fff;border-radius:99px;padding:0 9px;white-space:nowrap}
+.z h4{margin:2px 0 0;font:600 15px/1.3 Inter,sans-serif}.zp{color:#4A4F57!important;font-size:13px}.zp i{display:none;font-style:normal}
+.z ul{list-style:none;margin:7px 0 0;padding:0}.z li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.z li b{font-weight:500}.z li span{color:#1F6F5C;font-weight:600}
+.z.past{background:#EFECE4}.z.past *{color:#5B606A!important}.z.on{border:2px solid #1F6F5C;padding:9px 11px}
+@media(max-width:760px){.day{grid-template-columns:minmax(0,1fr);padding:12px}.day .col,.day .hr{display:none}.z{grid-column:1;grid-row:auto}.zp i{display:inline}.z.past{display:none}.seg{margin-left:0}}
+
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.two.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.intro{margin-top:16px;font-size:18px;color:var(--muted)}.dark .intro{color:#C9CFDA}
+.pts{margin:22px 0 0;padding-left:20px;display:grid;gap:10px;color:var(--muted)}.pts b{color:var(--ink)}.dark .pts{color:#C9CFDA}.dark .pts b{color:var(--ecru)}
+@media(max-width:900px){.two,.two.flip{grid-template-columns:minmax(0,1fr);gap:32px}.two.flip>div:first-child{order:2}}
+
+.demo{padding:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+.chat{display:grid;gap:10px}.chat p,.demo p{max-width:none}
+.try{display:grid;gap:8px}.try button{font:500 15px/1.35 Inter,sans-serif;text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #C9C4B6;background:#fff;color:#14213D;cursor:pointer}
+.try button[aria-pressed=true]{background:#14213D;color:#fff;border-color:#14213D}
+.ans{background:#E3F1EC;border-radius:12px;padding:12px 14px;min-height:92px}
+.undo{font:600 15px Inter,sans-serif;min-height:44px;border:0;background:none;color:#1F6F5C;text-decoration:underline;cursor:pointer;padding:0;justify-self:start}
+.z li.new,.z li .new{background:#FFE98A;border-radius:5px;color:#3D3000!important}.z li.new{padding:2px 6px;margin:0 -6px}.z li.new span{color:#3D3000}.z del{color:#5B606A;font-weight:500;margin-right:6px}.z .new{padding:0 5px}
+.z.chg{border:2px solid #D9A400;padding:9px 11px}
+@media(max-width:560px){.demo{grid-template-columns:minmax(0,1fr);padding:14px}}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.trio>div,.phones>div{display:flex;flex-direction:column;gap:12px}.trio h3{margin-top:8px}.trio p.d,.phones p.d{color:var(--muted);font-size:16px}
+.mini{border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:272px}
+.mini h4{margin:0 0 10px;font:700 16px "Space Grotesk",sans-serif}
+.mini ul,.phone ul{list-style:none;margin:0;padding:0}.mini li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ECE8DF}
+.mini li span{color:#4A4F57;text-align:right}.mini .bad{color:#A32A22!important;font-weight:600}.mini .off{color:#7A4A10!important;font-weight:600}
+.mini .fb{margin-top:12px;background:#1F6F5C;color:#fff!important;border-radius:9px;text-align:center;font-weight:600;padding:10px}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr);gap:36px}.mini{min-height:0}}
+
+.tv{margin-top:40px;background:#050A16;color:#F7F5F0;border:10px solid #2A2F3A;border-radius:16px;padding:22px 26px;font-size:18px}
+.tv p{color:inherit;max-width:none}.tvh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;font:700 24px "Space Grotesk",sans-serif;padding-bottom:14px}
+.tvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tvg h3{font-size:19px;color:var(--acc2)}
+.tvg div{border-radius:10px;background:#142040;padding:12px 14px;min-height:64px}.tvg div.o{color:#949DB0;background:#0C1428}.tvg div.n{background:#1F6F5C}.tvg div.e0{background:none}
+.tvg b{display:block;font-variant-numeric:tabular-nums}
+.tvg small{display:none}.tvm{margin-top:14px;font-size:16px;color:#C9CFDA!important}
+.under{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}.under p{font-size:16px}.under b{display:block;color:var(--ecru);font:700 18px "Space Grotesk",sans-serif;margin-bottom:4px}
+@media(max-width:760px){.tv{padding:14px;border-width:7px;font-size:15px}.tvg{grid-template-columns:minmax(0,1fr);gap:8px}.tvg h3{display:none}.tvg small{display:block;font-size:14px}.tvg div{min-height:0}.tvg div.o,.tvg div.e0{display:none}.under{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+.sheet{padding:22px 24px}.sheet h4{margin:0;font:700 19px "Space Grotesk",sans-serif}.sheet table{width:100%;border-collapse:collapse;margin-top:12px}.sheet th{text-align:left;color:#4A4F57;font-weight:600;border-bottom:2px solid #14213D;padding:6px 6px 6px 0}.sheet td{border-bottom:1px solid #E2DED3;padding:8px 6px 8px 0}.sheet .n{text-align:right;font-variant-numeric:tabular-nums;padding-right:0}.sheet tr:last-child td{font-weight:700;border:0}
+
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:44px}
+.phone{background:#F7F5F0;border:8px solid #0E1730;border-radius:32px;padding:18px 14px 0;display:flex;flex-direction:column;gap:10px;min-height:500px;overflow:hidden}
+.phone h4{margin:0;font:700 21px/1.15 "Space Grotesk",sans-serif}.phone p{max-width:none}
+.pc{background:#fff;border-radius:13px;padding:11px 12px}.pc b{display:block;font-size:15px}.pc span{color:#4A4F57;font-size:13px}.pc.nv{background:#14213D;color:#F7F5F0}.pc.nv span{color:#C9CFDA}.pc.nv b{font-size:19px}
+.pc.red{border:2px solid #B3322A;padding:9px 10px}.pc.red span{color:#A32A22;font-weight:600}
+.pc .r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pb{background:#1F6F5C;color:#fff!important;border-radius:11px;text-align:center;font-weight:600;padding:11px}
+.axis{position:relative;height:22px;background:#26365C;border-radius:7px;margin-top:10px}.axis i{position:absolute;top:4px;bottom:4px;border-radius:4px;background:#5CC4A4}.axis i.q{background:#8FB0FF}
+.tabs{display:flex;justify-content:space-between;margin:auto -14px 0;background:#fff;border-top:1px solid #E2DED3;padding:12px 9px 14px;font-size:11px;color:#4A4F57}.tabs .on{color:#1F6F5C;font-weight:700}
+@media(max-width:1080px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{width:100%;max-width:320px}}
+@media(max-width:600px){.phones{grid-template-columns:minmax(0,1fr);gap:40px}.phone{min-height:0;max-width:none}.tabs{margin-top:8px}}
+
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;margin-top:36px;align-items:center}
+.flow>div{background:#1B2B50;border:1px solid #2C3D66;border-radius:16px;padding:24px}.flow h3{color:var(--ecru);margin-bottom:8px}
+.flow>svg{width:56px;height:56px;color:var(--acc2)}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow>svg{transform:rotate(90deg);justify-self:center;width:40px;height:40px}}
+.end{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:32px;align-items:center}.end .jump{margin:0}
+@media(max-width:800px){.end{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0E1730;color:#B7BDC8;padding:36px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer a{color:#F7F5F0;min-height:44px;display:inline-flex;align-items:center}
+
+
+/* --- grafik stajni: prawdziwe zrzuty --- */
+.ghero{background:var(--band,#14213D);color:var(--ecru);padding:clamp(48px,7vw,96px) 0}
+.ghero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ghero h1{font-size:clamp(34px,5vw,56px);line-height:1.05}.ghero .lead{color:#C9CFDA;margin-top:16px;font-size:18px}
+.gtag{font-weight:600;font-size:14px;color:#8FB0FF;margin-bottom:12px}
+.gchips{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.gchips li{border:1px solid #2C3D66;background:#1B2B50;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+.ghero .jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.ghero .b1{background:#6F9BFF;color:#14213D}.ghero .b2{color:var(--ecru)}
+.gphones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.gphones img{width:100%;border-radius:18px;box-shadow:0 20px 40px #0008}.gphones img:nth-child(2){margin-top:36px}
+.galt{background:light-dark(#EFECE4,#101a30)}
+.gdev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(20px,3vw,40px)}.gdev+.gdev{border-top:1px solid var(--line)}
+.gdev figure{margin:0;display:flex;justify-content:center}.gdev h3{margin-bottom:8px}.gdev p{color:var(--muted)}
+.gtab{width:min(760px,100%);background:#141414;border-radius:30px;padding:clamp(10px,2vw,22px);box-shadow:0 30px 60px #0005,inset 0 0 0 2px #3a3a3a}.gtab img{width:100%;border-radius:8px;display:block}
+.gphone{width:min(280px,72vw);background:#111;border-radius:44px;padding:12px;box-shadow:0 30px 60px #0005,inset 0 0 0 2px #3a3a3a;position:relative}
+.gphone::before{content:"";position:absolute;top:22px;left:50%;translate:-50% 0;width:84px;height:22px;background:#111;border-radius:14px;z-index:1}
+.gphone .s{background:#fff;border-radius:34px;padding-top:38px;overflow:hidden}.gphone img{width:100%;display:block}
+.gtv{flex-direction:column;align-items:center}.gtv .scr{background:#151515;padding:14px;border-radius:14px;box-shadow:0 30px 60px #0005,inset 0 0 0 2px #333;width:min(340px,78vw)}.gtv .scr img{width:100%;display:block;border-radius:4px}
+.gtv .neck{width:26px;height:40px;background:linear-gradient(#444,#222)}.gtv .foot{width:150px;height:12px;border-radius:8px 8px 3px 3px;background:#2a2a2a}
+.gfeat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(22px,3vw,40px);border-top:1px solid var(--line)}
+.gfeat:first-of-type{border-top:0}.gfeat:nth-of-type(even)>div:last-child{order:-1}
+.gfeat h3{margin-bottom:10px}.gfeat p,.gfeat li{color:var(--muted)}.gfeat p+p{margin-top:10px}.gfeat ul,.gbul{margin:0;padding-left:1.1em}.gfeat li+li,.gbul li+li{margin-top:4px}
+.gpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.gpics.one{grid-template-columns:minmax(0,260px);justify-content:center}.gpics.three{grid-template-columns:repeat(3,minmax(0,1fr))}.gpics.two{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center;margin-top:28px}
+.gpics img,.gtwo img{width:100%;display:block;border-radius:16px;box-shadow:0 10px 30px #14213D29}
+.gtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:28px}.gtwo figure,.gpics figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.groles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.groles>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.groles b{display:block;color:light-dark(#2453C9,#8FB0FF);font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}.groles p{color:var(--muted);font-size:15px}
+.gnote{font-size:14px;color:var(--muted);margin-top:18px}
+@media(max-width:900px){.ghero-in,.gdev,.gfeat{grid-template-columns:minmax(0,1fr)}.gfeat:nth-of-type(even)>div:last-child{order:0}.groles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gtwo{grid-template-columns:minmax(0,1fr)}.groles{gap:10px}.groles>div{padding:12px 13px}.groles b{font-size:15px}.groles p{font-size:13.5px}.gpics.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gpics img{border-radius:10px}.gphones{gap:8px}}
+.gphones img,.gpics img,.gtwo img,.gdev img{height:auto;cursor:zoom-in}
+.ghero .jump .btn{justify-content:center}
+@media(max-width:560px){.ghero .jump{display:grid;grid-template-columns:1fr;gap:10px}.ghero .jump .btn{width:100%}}
+.zoom{border:0;padding:0;margin:auto;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:#0B1222F0;cursor:zoom-out}
+.zoom::backdrop{background:#0B1222F0}
+.zoom img{width:100%;height:100%;object-fit:contain;padding:calc(64px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));box-sizing:border-box}
+.zoom .zp,.zoom .zn{position:fixed;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;background:#14213DCC;color:#F7F5F0;border:1px solid #F7F5F066;font:400 32px/1 Inter,sans-serif;cursor:pointer}.zoom .zp{left:10px}.zoom .zn{right:10px}.zoom [hidden]{display:none}
+.zoom .zc{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;background:#14213DCC;color:#F7F5F0;border-radius:99px;padding:4px 12px;font:600 14px Inter,sans-serif}
+.zoom .zx{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;background:#14213D;color:#F7F5F0;border:1px solid #F7F5F066;border-radius:10px;padding:8px 14px;font:600 16px Inter,sans-serif}
+@media(max-width:600px){.band{padding:44px 0}}
+@media(max-width:900px){.ghero{padding:20px 0 44px}.ghero-in{gap:32px}}
+.logo{align-items:center}.logo .who{font:700 12.5px/1.2 "Space Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ecru);margin-left:12px;padding-left:12px;border-left:1px solid #F7F5F04D;align-self:center}
+footer .flockrow{flex-basis:100%;margin-bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}footer .flab{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#B7BDC8}footer .flock{font-size:26px;padding:12px 28px;border:1.5px solid #F7F5F04D;border-radius:999px;background:#FFFFFF0A;min-height:0}footer .flock .who{font-size:13px}
+@media(max-width:600px){main .btn{width:100%;justify-content:center;text-align:center}main .acts .btn{width:auto;flex:1 1 0}}
+.gpics.hero1{grid-template-columns:minmax(0,1000px);justify-content:center;margin:24px 0 8px}.gpics.hero1 img{box-shadow:none;border-radius:20px}
+.gpics img.fr{box-shadow:none;border-radius:0}
+h3.why{margin:clamp(28px,4vw,48px) 0 0}
+.enums{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}.enums b{display:block;font:700 30px/1 "Space Grotesk",sans-serif;color:light-dark(#2453C9,#8FB0FF)}.enums span{font-size:14px;color:var(--muted)}
+.gpics.hero1.wide{grid-template-columns:minmax(0,1200px)}.gpics.hero1.wide img{border:1px solid var(--line)}
+.gpics.one.wide1{grid-template-columns:minmax(0,1fr)}.gpics.epair{grid-template-columns:minmax(0,.55fr) minmax(0,1fr);align-items:center}
+.estat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:8px}
+.estat .lim{width:100%;background:light-dark(#F7F5F0,#14213D);border-radius:10px;padding:14px 16px 18px;margin-bottom:6px;position:relative;overflow:hidden}
+.estat .lim b{font:700 34px/1 "Space Grotesk",sans-serif;display:block}.estat .lim span{font-size:14px;color:var(--muted)}.estat .lim i{position:absolute;left:0;bottom:0;height:6px;background:#2453C9}
+.estat .c{border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}.estat .g{background:#d4edda;color:#155724}.estat .y{background:#fff3cd;color:#6b5000}.estat .r{background:#f8d7da;color:#842029}.estat .b{background:#e2e3f3;color:#35387a}.estat .n{background:#ecebe6;color:#4a4f57}
+@media(max-width:560px){.gpics.epair{grid-template-columns:minmax(0,.45fr) minmax(0,1fr);gap:10px}.enums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.enums b{font-size:22px}.enums span{font-size:13px;line-height:1.35;display:block;margin-top:4px}}
+.estat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.estat .lim{grid-column:1/-1}.estat .c{text-align:center;display:flex;align-items:center;justify-content:center;min-height:40px;line-height:1.2}.estat .c:last-child{grid-column:1/-1}
+.gpics img.card{box-shadow:0 10px 30px #14213D1A;border:1px solid var(--line);border-radius:12px}
+.osteps{list-style:none;counter-reset:o;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.osteps li{counter-increment:o;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px}
+.osteps li::before{content:counter(o);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2453C9;color:#fff;font:700 14px "Space Grotesk",sans-serif;margin-bottom:8px}
+.osteps b{display:block;font:700 16px/1.25 "Space Grotesk",sans-serif}.osteps span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+#obozy .groles{margin-top:36px}
+@media(max-width:900px){.osteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.groles>div:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:560px){.gchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}.gchips li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:4px;font-size:13px;line-height:1.2}.ghero .jump{margin:20px 0 0;gap:12px}}
+.atabs[hidden],#egzaminy[hidden],#obozy[hidden]{display:none}
+.ghero .lead2{color:#C9CFDA;margin-top:10px;font-size:16px}
+.gpics.two img{aspect-ratio:780/1688;object-fit:cover;object-position:top}
+@media(max-width:600px){.band{padding:32px 0}.gfeat:last-child{padding-bottom:0}.gnote{margin-bottom:0}}
+.gfeat .gpics.two{margin-top:0}h2+.gbul{margin-top:18px}
+.gxlead{margin:18px 0 12px;color:var(--muted)}
+.gopt{padding-top:clamp(22px,3vw,40px);border-top:1px solid var(--line)}.gopt h3{margin-bottom:10px}.gopt>p{color:var(--muted);margin-bottom:18px}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header>
+<nav class="wrap nav" aria-label="Główne menu">
+<a class="logo" href="index.html" aria-label="EQUIX Stanisław Stołowski – strona główna">EQUI<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#krzyzak"/></svg><span class="who" aria-hidden="true">Stanisław<br>Stołowski</span></a>
+<button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<ul class="links" id="links"><li><a href="index.html#jezdziectwo">Jeździectwo</a></li><li><a href="index.html#wyniki">Wyniki</a></li><li><a href="index.html#aplikacje">Aplikacje i&nbsp;AI</a></li><li><a href="index.html#logistyka">Logistyka</a></li><li><a href="index.html#o-mnie">O&nbsp;mnie</a></li><li><a href="index.html#pytania">Pytania</a></li><li><a href="index.html#kontakt">Kontakt</a></li></ul>
+</nav>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="krzyzak">
+<rect x="-6" y="40.5" width="112" height="19" transform="rotate(-52 50 50)" fill="currentColor"/>
+<g transform="rotate(52 50 50)"><rect x="-6" y="40.5" width="22.6" height="19" style="fill:var(--acc2)"/><rect x="16.4" y="40.5" width="22.6" height="19" fill="currentColor"/><rect x="38.8" y="40.5" width="22.6" height="19" style="fill:var(--acc2)"/><rect x="61.2" y="40.5" width="22.6" height="19" fill="currentColor"/><rect x="83.6" y="40.5" width="22.4" height="19" style="fill:var(--acc2)"/></g>
+</g>
+</defs>
+</svg>
+
+
+<main id="tresc">
+<section class="ghero" id="grafik" aria-labelledby="h-g">
+<div class="wrap ghero-in">
+<div>
+<h1 id="h-g">Grafik stajni w&nbsp;telefonie – dla biura, instruktorów i&nbsp;kasy</h1>
+<p class="gtag">Zbudowany dla KJ Podkowa Gruszczyn – jednego z&nbsp;największych klubów szkolących młodzież w&nbsp;Wielkopolsce</p>
+<p class="lead">Codzienna praca stajni jeździeckiej w&nbsp;jednym miejscu: zajęcia, zapisy, konie, obecność, karnety i&nbsp;rozliczenia. Działa na telefonie, tablecie i&nbsp;komputerze, bez instalowania ze sklepu.</p>
+<ul class="gchips"><li>Telefon i&nbsp;tablet</li><li>Każdy widzi swoje</li><li>Działa też bez zasięgu</li><li>Opcjonalnie z&nbsp;EQUIX Trener</li></ul>
+<div class="jump"><a class="btn b1 shine" href="index.html?temat=aplikacja#kontakt" data-goatcounter-click="cta-grafik">Zapytaj o&nbsp;grafik dla stajni</a></div>
+</div>
+<div class="gphones"><img src="img/grafik/dzis.webp" alt="Ekran Dziś" width="780" height="1688" fetchpriority="high" decoding="async"><img src="img/grafik/grafik.webp" alt="Grafik dnia" width="780" height="1688" fetchpriority="high" decoding="async"><img src="img/grafik/pl-kto.webp" alt="Rozliczenia: był, nie był i płatność" width="780" height="1688" fetchpriority="high" decoding="async"></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="h-gu">
+<div class="wrap">
+<h2 id="h-gu">Telefon, tablet i&nbsp;telewizor</h2>
+<div class="gdev"><div><h3>Telefon</h3><p>Instruktorzy, biuro i&nbsp;kasa mają grafik zawsze przy sobie. Duże przyciski, wygodne do obsługi jedną ręką.</p></div>
+<figure><div class="gphone"><div class="s"><img src="img/grafik/instr-dzien.webp" alt="Grafik instruktorki na dany dzień: zajęcia, jeźdźcy i konie" width="780" height="1677"></div></div></figure></div>
+<div class="gdev"><div><h3>Tablet w&nbsp;biurze</h3><p>Cały dzień albo tydzień na jednym ekranie: wszyscy instruktorzy, zajęcia, jeźdźcy i&nbsp;konie.</p></div>
+<figure><div class="gtab"><img src="img/grafik/tab-grafik.webp" alt="Aplikacja na tablecie: grafik dnia" width="2560" height="1600"></div></figure></div>
+<div class="gdev"><div><h3>Telewizor w&nbsp;stajni</h3><p>Tablica wisi pionowo na ścianie. Pokazuje dzisiejsze zajęcia z&nbsp;miejscem, jeźdźcami i&nbsp;końmi, zaznacza to, co trwa teraz, i&nbsp;odświeża się sama.</p></div>
+<figure class="gtv"><div class="scr"><img src="img/grafik/tv.webp" alt="Tablica zajęć na telewizorze w stajni" width="1080" height="1920"></div><div class="neck"></div><div class="foot"></div></figure></div>
+</div>
+</section>
+
+<section class="band galt" aria-labelledby="h-gf">
+<div class="wrap">
+<h2 id="h-gf">Co robi aplikacja</h2>
+<div class="gfeat"><div><h3>Dziś – cały dzień na jednym ekranie</h3><ul><li>kto dziś pracuje i&nbsp;ile ma zajęć,</li><li>ile osób zostało do rozliczenia,</li><li>co trwa teraz i&nbsp;co będzie za chwilę,</li><li>sprawy do załatwienia, np. dzień bez obsady.</li></ul></div>
+<div class="gpics one"><img src="img/grafik/dzis.webp" alt="Ekran Dziś: kto pracuje, rozliczenia dnia, zajęcia teraz" width="780" height="1688"></div></div>
+<div class="gfeat"><div><h3>Grafik i&nbsp;karta zajęć</h3><p>Zajęcia dnia albo tygodnia z&nbsp;prowadzącym, miejscem, jeźdźcami i&nbsp;końmi. Karta zajęć pokazuje cenę, uczestników, konia każdej osoby i&nbsp;telefon. Tu dopisuje się i&nbsp;odwołuje osoby oraz zmienia konia na jeden raz.</p><p>Obsługuje sekcje, szkółkę, grupy dzieci i&nbsp;kucyków, lonżę, jazdy indywidualne i&nbsp;treningi sportowe.</p></div>
+<div class="gpics"><img src="img/grafik/grafik.webp" alt="Grafik dnia" width="780" height="1688"><img src="img/grafik/zajecia.webp" alt="Karta zajęć z uczestnikami" width="780" height="1646"></div></div>
+<div class="gfeat"><div><h3>Zeszyt – szybkie zapisy</h3><p>Lista osób na każde zajęcia, jak w&nbsp;papierowym zeszycie. Stuknięcie w&nbsp;osobę otwiera jej kartę z&nbsp;pełnym imieniem, nazwiskiem i&nbsp;telefonem, a&nbsp;„+” dopisuje kolejną. Nazwisko wpisane raz aplikacja pamięta w&nbsp;kolejnych tygodniach.</p></div>
+<div class="gpics one"><img src="img/grafik/zeszyt.webp" alt="Zeszyt zapisów" width="780" height="1688"></div></div>
+<div class="gfeat"><div><h3>Asystent – zmiany pisane zwykłym językiem</h3><p>Zamiast klikać, wpisujesz zdanie, np. „Sekcja 3: nie ma Zosi, Ola Iskra”. Asystent sam znajduje zajęcia, osobę i&nbsp;konia, a&nbsp;gdy nie jest pewny – pyta.</p><p>Potem pokazuje, co wpisał, a&nbsp;jednym przyciskiem można to cofnąć. Z&nbsp;tego samego ekranu drukuje się kartkę dnia dla instruktorów.</p></div>
+<div class="gpics"><img src="img/grafik/asystent-wpis.webp" alt="Asystent: zmiana wpisana zwykłym zdaniem" width="780" height="1688" loading="lazy" decoding="async"><img src="img/grafik/asystent-ok.webp" alt="Asystent pokazuje, co wpisał, z przyciskiem Cofnij te zmiany" width="780" height="1688" loading="lazy" decoding="async"></div></div>
+<div class="gfeat" id="platnosci"><div><h3>Rozliczenie jazdy i&nbsp;płatność w&nbsp;jednym miejscu</h3><ul><li>przy każdej osobie „Był / Nie był” i&nbsp;od razu, czy zapłacił,</li><li>płatność jednym stuknięciem: gotówka, karta lub BLIK albo karnet,</li><li>zapis na ten sam termin za tydzień albo na inny,</li><li>kasa dnia liczy się sama: stan na start, wpłaty gotówką, wypłaty i&nbsp;ile powinno być w&nbsp;kasie; karta osobno.</li></ul></div>
+<div class="gpics three"><img src="img/grafik/pl-kto.webp" alt="Rozliczenie: był, nie był i płatność przy każdej osobie" width="780" height="1688" loading="lazy" decoding="async"><img src="img/grafik/pl-forma.webp" alt="Forma płatności: gotówka, karta lub BLIK albo karnet" width="780" height="1688" loading="lazy" decoding="async"><img src="img/grafik/pl-kasa.webp" alt="Kasa dnia" width="780" height="1688" loading="lazy" decoding="async"></div></div>
+<div class="gfeat"><div><h3>Karnety</h3><ul><li>lista karnetów: ile jazd zostało, do kiedy ważny i&nbsp;czy opłacony,</li><li>wykorzystane jazdy liczą się same z&nbsp;grafiku,</li><li>karnet można sprzedać przy rozliczeniu – ta jazda liczy się jako pierwsza.</li></ul></div>
+<div class="gpics two"><img src="img/grafik/ka-lista.webp" alt="Karnety: aktywne, opłacone i do zapłaty" width="780" height="1688" loading="lazy" decoding="async"><img src="img/grafik/ka-pasek.webp" alt="Lista karnetów z paskiem jazd" width="780" height="1688" loading="lazy" decoding="async"></div></div>
+<div class="gfeat"><div><h3>Sekcje i&nbsp;podsumowanie</h3><ul><li>stałe składy sekcji z&nbsp;końmi i&nbsp;karnetami na miesiąc,</li><li>podsumowanie miesiąca: jazdy, godziny pracy i&nbsp;ciekawostki.</li></ul></div>
+<div class="gpics two"><img src="img/grafik/sekcje.webp" alt="Sekcje" width="780" height="1688"><img src="img/grafik/podsum.webp" alt="Podsumowanie miesiąca" width="780" height="1688"></div></div>
+<div class="gopt" id="opcje"><h3>Opcje dodatkowe</h3><p>Na życzenie klubu grafik można rozszerzyć o&nbsp;część dla klientów:</p>
+<div class="groles">
+<div><b>Zapisy przez klientów</b><p>Jeździec lub rodzic sam zapisuje się na wolne miejsce. Zapis od razu trafia do grafiku.</p></div>
+<div><b>Wolne miejsca</b><p>Widok zajęć, na które można się jeszcze zapisać, z&nbsp;liczbą wolnych miejsc.</p></div>
+<div><b>Grafik online dla klientów</b><p>Klient widzi swoje jazdy i&nbsp;godziny w&nbsp;telefonie, bez dzwonienia do biura.</p></div>
+</div></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="h-gw">
+<div class="wrap">
+<h2 id="h-gw">Każdy widzi to, czego potrzebuje</h2>
+<p class="intro">Konto zakłada się tylko przez link z&nbsp;zaproszeniem. Każda osoba dostaje wersję dopasowaną do swojej pracy.</p>
+<div class="groles">
+<div><b>Właściciel</b><p>Wszystko: grafik, rozliczenia, stawki, podsumowania i&nbsp;konta.</p></div>
+<div><b>Biuro</b><p>Grafik, zeszyt, asystent, rozliczenia i&nbsp;sekcje.</p></div>
+<div><b>Kasa</b><p>Rozliczenia i&nbsp;zapisy w&nbsp;swoje dni pracy. Bez stawek i&nbsp;podsumowań. Na iPhonie także w&nbsp;ciemnym motywie.</p></div>
+<div><b>Instruktor</b><p>Tylko podgląd swoich zajęć, z&nbsp;jeźdźcami i&nbsp;końmi. Zmiany od biura są zaznaczone na żółto.</p></div>
+<div><b>Trener</b><p>Swoi zawodnicy i&nbsp;ich telefony, bez płatności.</p></div>
+<div><b>Telewizor w&nbsp;stajni</b><p>Tablica z&nbsp;dzisiejszymi zajęciami i&nbsp;końmi, odświeżana sama.</p></div>
+</div>
+<div class="gpics two">
+<figure><img src="img/grafik/kasa.webp" alt="Rozliczenia w wersji dla kasy, ciemny motyw" width="780" height="1688"><figcaption>Kasa, ciemny motyw</figcaption></figure>
+<figure><img src="img/grafik/instr-zmiany.webp" alt="Zmiany od biura u instruktora" width="800" height="1690"><figcaption>Instruktor: zmiany od biura</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band galt" aria-labelledby="h-gx">
+<div class="wrap">
+<div>
+<h2 id="h-gx">Połączenie z&nbsp;EQUIX Trener – opcja</h2>
+<p class="gxlead">Grafik działa samodzielnie, także dla instruktorów. Jeśli trenerzy w&nbsp;klubie korzystają z&nbsp;EQUIX Trener, można oba połączyć:</p>
+<ul class="gbul">
+<li>Zapisy i&nbsp;treningi z&nbsp;EQUIX trafiają do grafiku same, razem z&nbsp;końmi.</li>
+<li>Konie zajęte na zawodach są widoczne w&nbsp;grafiku, żeby nie przydzielić ich na jazdę.</li>
+<li>Grafik tylko czyta dane z&nbsp;EQUIX i&nbsp;niczego tam nie zmienia.</li><li>Dane z&nbsp;EQUIX służą wyłącznie do grafiku stajni.</li>
+</ul>
+<a class="btn b2" href="#trener" style="margin-top:20px">Zobacz EQUIX Trener</a>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="h-gd">
+<div class="wrap">
+<h2 id="h-gd">Dane i&nbsp;bezpieczeństwo</h2>
+<div class="groles">
+<div><b>Szyfrowanie</b><p>Telefony, nazwiska i&nbsp;wpłaty są w&nbsp;bazie zaszyfrowane. Klucz jest tylko na serwerze.</p></div>
+<div><b>Najmniejszy dostęp</b><p>Każda rola widzi tylko to, czego potrzebuje. Pilnuje tego sama baza, nie tylko aplikacja.</p></div>
+<div><b>Bez zasięgu</b><p>Grafik otwiera się z&nbsp;pamięci telefonu. Zmiany zapisują się, gdy wróci internet.</p></div>
+<div><b>Powiadomienia</b><p>Instruktorzy dostają powiadomienia o&nbsp;zmianach – bez imion i&nbsp;nazwisk w&nbsp;treści.</p></div>
+</div>
+<p class="gnote">Zrzuty z&nbsp;wersji z&nbsp;grudnia 2026&nbsp;na zmyślonych danych: stajnia, osoby, konie i&nbsp;numery telefonów nie są prawdziwe.</p>
+</div>
+</section>
+
+<section class="band" id="trener" style="border-top:1px solid var(--line)" aria-labelledby="h-tr">
+<div class="wrap">
+<div class="head"><h2 id="h-tr">EQUIX Trener: cały dzień trenera w&nbsp;jednej aplikacji</h2>
+<p class="intro">Narzędzie, które zbudowałem do własnej pracy. Grafik treningów w&nbsp;kilku stajniach, kalendarz zawodów, zadania i&nbsp;rozliczenia z&nbsp;zawodniczkami – w&nbsp;telefonie, a&nbsp;nie w&nbsp;notatkach. Rano widać, co czeka danego dnia i&nbsp;jaka będzie pogoda w&nbsp;stajni. Wieczorem wiadomo, kto już zapłacił.</p></div>
+<div class="gpics hero1"><img src="img/trener/glowny-zawody.jpg" alt="EQUIX Trener na trzech iPhone'ach: kalendarz miesiąca, najbliższe zawody i lista do spakowania" width="1600" height="1298"></div>
+<div class="gfeat"><div><h3>Start – cały dzień na jednym ekranie</h3><ul><li>następny trening, a&nbsp;pod nim reszta dnia na osi godzin,</li><li>pogoda godzina po godzinie w&nbsp;stajni, w&nbsp;której akurat jest trening,</li><li>„Do zrobienia teraz”: zgłoszenia na zawody, zaległe zadania, płatności.</li></ul></div>
+<div class="gpics one"><img class="fr" src="img/trener/start.webp" alt="Ekran Start: najbliższy trening, plan dnia i pogoda w stajni" width="560" height="916"></div></div>
+<div class="gfeat"><div><h3>Tydzień z&nbsp;planu jednym dotknięciem</h3><ul><li>wszystkie treningi tygodnia z&nbsp;końmi i&nbsp;stajniami,</li><li>kolejny tydzień powstaje z&nbsp;planu podstawowego, z&nbsp;pominięciem nieobecności i&nbsp;świąt,</li><li>ostrzeżenie, gdy dwa treningi nakładają się w&nbsp;czasie.</li></ul></div>
+<div class="gpics one"><img class="fr" src="img/trener/tydzien.webp" alt="Tydzień treningów otwarty na dzisiejszym dniu" width="560" height="916"></div></div>
+<div class="gfeat"><div><h3>Kalendarz i&nbsp;zawody</h3><ul><li>odliczanie do najbliższych zawodów: kto startuje i&nbsp;na jakim koniu,</li><li>termin zgłoszeń z&nbsp;przypomnieniem, zanim minie,</li><li>listy do spakowania na wyjazd i&nbsp;na każdy dzień zawodów,</li><li>link z&nbsp;kalendarzem zawodów dla zawodniczek i&nbsp;rodziców – bez nazwisk i&nbsp;kwot.</li></ul></div>
+<div class="gpics"><img class="fr" src="img/trener/kalendarz.webp" alt="Kalendarz z najbliższymi zawodami i terminem zgłoszeń" width="560" height="916"><img class="fr" src="img/trener/lista.webp" alt="Lista rzeczy do spakowania na zawody" width="560" height="916"></div></div>
+<div class="gfeat"><div><h3>Zadania i&nbsp;rozliczenia</h3><ul><li>zadania zaległe, na dziś i&nbsp;nadchodzące – z&nbsp;powiadomieniem o&nbsp;konkretnej godzinie,</li><li>aplikacja sama liczy z&nbsp;grafiku i&nbsp;cennika, ile kto płaci za miesiąc,</li><li>pilnuje wpłat, przygotowuje wiadomość dla płatnika i&nbsp;plik Excel dla księgowej,</li><li>rozliczenia są schowane za Face ID.</li></ul></div>
+<div class="gpics"><img class="fr" src="img/trener/zadania.webp" alt="Zadania: zaległe, dziś i nadchodzące" width="560" height="916"><img class="fr" src="img/trener/miesiac.webp" alt="Miesiąc z zawodami, świętami i nieobecnościami" width="560" height="916"></div></div>
+<h3 class="why">Dlaczego tak</h3>
+<div class="groles">
+<div><b>Bez App Store</b><p>Instaluje się z&nbsp;przeglądarki na ekran początkowy, aktualizuje się sama i&nbsp;otwiera szybko także przy słabym zasięgu w&nbsp;stajni.</p></div>
+<div><b>Pogoda tam, gdzie jesteś</b><p>Każda godzina dnia bierze prognozę z&nbsp;obiektu, w&nbsp;którym wtedy jest trening.</p></div>
+<div><b>Rozliczenia, które się nie mylą</b><p>Stawki z&nbsp;datą obowiązywania – zmiana ceny nie psuje starych rozliczeń. Każda reguła sprawdzona testami.</p></div>
+<div><b>Prywatność</b><p>Nazwiska i&nbsp;kontakty tylko za Face ID. Stajnia i&nbsp;rodzice widzą godziny, imiona i&nbsp;konie – bez kwot i&nbsp;nazwisk.</p></div>
+<div><b>Gesty jak w&nbsp;iPhonie</b><p>Przesuwanie palcem między dniami, tygodniami i&nbsp;miesiącami.</p></div>
+<div><b>Tryb ciemny</b><p>Włącza się automatycznie, tak jak w&nbsp;telefonie.</p></div>
+</div>
+<p class="gnote">Zrzuty na zmyślonych danych: zawodniczki, konie i&nbsp;obiekty nie są prawdziwe.</p>
+</div>
+</section>
+
+<section class="band dark" aria-labelledby="h-fl">
+<div class="wrap">
+<h2 id="h-fl">Trener wpisuje raz, stajnia ma to u&nbsp;siebie</h2>
+<div class="flow">
+<div><h3>Zostaje u&nbsp;trenera</h3><p>Nazwiska, kontakty do rodziców, notatki, kwoty i&nbsp;sprawy prywatne.</p></div>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-5-5 5 5-5 5"/></svg>
+<div><h3>Trafia do grafiku stajni</h3><p>Data, godzina, nazwa na grafik i&nbsp;koń. Tylko z&nbsp;obiektów, które trener do tego oznaczył.</p></div>
+</div>
+</div>
+</section>
+
+<section id="automatyzacje" aria-labelledby="h-au">
+<style>
+#automatyzacje{--bl:#8FB0FF}
+.au{padding-bottom:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,250px) 56px minmax(0,1fr) 56px minmax(0,270px);align-items:center;padding-top:36px;color:#14213D;font-size:14px;line-height:1.4}
+.au p{color:inherit;max-width:none}.au ul{list-style:none;margin:0;padding:0}
+.au .ln{height:10px;background:repeating-linear-gradient(90deg,#8FB0FF 0 14px,#F7F5F0 14px 28px);animation:aul 1.6s linear infinite}
+@keyframes aul{to{background-position:28px 0}}
+.au .tel{background:#fff;border:9px solid #060B18;border-radius:36px;padding:22px 16px 18px;box-shadow:0 24px 50px #0006}
+.au .tel h3{font-size:20px;margin-bottom:14px}.au .tel small{display:block;font-size:13px;font-weight:600;color:#4A4F57;margin-bottom:4px}
+.au .in{border:1px solid #B9BFCC;border-radius:9px;padding:9px 11px;margin-bottom:12px;font-size:15px}
+.au .go{background:#2453C9;color:#fff;border-radius:10px;text-align:center;font-weight:600;font-size:15px;padding:12px;margin-top:4px}
+.au .sh{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 64px #0007}
+.au .sh header{position:static;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;color:#14213D;padding:16px 18px;font:700 18px "Space Grotesk",sans-serif}
+.au .sh header span{font:500 13px Inter,sans-serif;color:#4A4F57}
+.au table{width:100%;border-collapse:collapse}.au th,.au td{text-align:left;padding:10px 8px;border-top:1px solid #E3E6EC;border-right:1px solid #E3E6EC}.au th:first-child,.au td:first-child{padding-left:18px}.au th:last-child,.au td:last-child{border-right:0}
+.au th{background:#F1F3F8;color:#4A4F57;font-weight:600;font-size:13px}.au .nw td{background:#E4ECFF;font-weight:600}
+.au i{font-style:normal;font-weight:600;font-size:13px;border-radius:99px;padding:2px 9px;white-space:nowrap}.au .ok{background:#D9EFE6;color:#165443}.au .ne{background:#2453C9;color:#fff}.au .wt{background:#FFF0C2;color:#5E4600}.au .no{background:#FBE3DF;color:#8E241C}
+.au dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;background:#E4ECFF;border-top:2px solid #2453C9}.au dl div{padding:14px 8px 14px 18px;display:flex;flex-direction:column-reverse}.au dt{font-size:13px;color:#3A4358}.au dd{margin:0;font:700 28px/1.1 "Space Grotesk",sans-serif}
+.au .out{display:grid;gap:16px}.au .msg{background:#fff;border-radius:18px;padding:16px;box-shadow:0 18px 40px #0005}
+.au .msg div{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:13px;color:#4A4F57}.au .msg div span{margin-left:auto}.au .msg svg{width:30px;height:30px;padding:6px;border-radius:9px;background:#2453C9;color:#fff;flex:none}.au .msg b{display:block;font-size:15px}
+@media(max-width:1080px){.au{grid-template-columns:minmax(0,1fr);justify-items:center}.au>*{width:100%}.au .tel{max-width:300px}.au .sh,.au .out{max-width:640px}.au .ln{width:10px;height:44px;background:repeating-linear-gradient(#8FB0FF 0 11px,#F7F5F0 11px 22px);animation-name:auv}}
+@keyframes auv{to{background-position:0 22px}}
+@media(max-width:700px){.au .hd{display:none}.au dl div{padding-left:14px}.au dl div{padding-block:10px}}
+.abl{background:#1F3F9C;color:#F7F5F0}.abl .intro{color:#DCE4FA}.atop{padding-top:clamp(56px,8vw,112px)}
+.atabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}.atabs button{font:600 17px Inter,sans-serif;min-height:52px;padding:0 24px;border-radius:12px;border:2px solid #F7F5F0;background:none;color:#F7F5F0;cursor:pointer;--focus:#fff}.atabs [aria-selected=true]{background:#F7F5F0;color:#14213D}
+.ab{padding:clamp(44px,6vw,80px) 0}.ab .intro{max-width:70ch}
+.eg img{width:100%;height:auto;display:block;cursor:zoom-in}.eg .wd{margin-top:28px;border:1px solid var(--line);border-radius:14px}
+.e4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}.e4>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:20px;align-content:start}
+.e4 .ph{grid-template-columns:minmax(0,1fr) minmax(0,190px);align-items:center;align-content:center}.e4 h3{margin-bottom:10px}.e4 p,.e4 li{color:var(--muted);font-size:16px}.e4 ul{margin:10px 0 0;padding-left:1.1em}.e4 li+li{margin-top:4px}.e4 .ls img{border:1px solid var(--line);border-radius:10px}.e4 .ph img{clip-path:inset(3.05% 5.7% 3.05% 5.7% round 8.8% / 4.9%)}
+.a3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:32px}.a3 h3{margin-bottom:8px}.a3 p{color:var(--muted);font-size:16px}
+.amore{background:light-dark(#EFECE4,#101a30)}
+@media(max-width:900px){.e4,.a3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ab{padding:28px 0}.atop{padding-top:36px}.au{padding:24px 0 32px}.atabs{margin-top:20px}.a3{gap:16px;margin-top:18px}.a3 h3,.e4 h3{margin-bottom:4px}.a3 p,.e4 p,.e4 li{line-height:1.45}.ab .intro,.atop .intro{margin-top:10px}.eg .wd{margin-top:18px}.e4{gap:14px;margin-top:14px}.amore .jump{margin-top:20px!important}.amore .gnote{margin-top:12px}}
+@media(max-width:600px){.atabs button{flex:1 1 auto;padding:0 14px;font-size:16px}.e4>div{padding:20px}.e4 .ph{grid-template-columns:minmax(0,1fr)}.e4 .ph img{max-width:240px;margin:0 auto}}
+@media(max-width:600px){footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}footer .wrap{row-gap:6px}footer a[href="polityka.html"]{margin:-8px 0}}
+.ghero h1+.gtag{margin:14px 0 0}
+.shine{position:relative;overflow:hidden;isolation:isolate}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.75) 50%,transparent 56%) no-repeat;background-size:300% 100%;background-position:100% 0;animation:shine 3.6s ease-in-out var(--d,1.2s) infinite;pointer-events:none;z-index:-1}@keyframes shine{0%{background-position:100% 0}35%,100%{background-position:0 0}}@media(prefers-reduced-motion:reduce){.shine::after{animation:none;display:none}}
+.shine{animation:press 3.6s ease-in-out var(--d,1.2s) infinite}@keyframes press{0%,10%,26%,100%{transform:none}16%{transform:translateY(1px) scale(.97)}}@media(prefers-reduced-motion:reduce){.shine{animation:none}}
+</style>
+<div class="abl atop"><div class="wrap">
+<h2 id="h-au">Automatyzacje: zapisy, które obsługują się same</h2>
+<p class="intro">Uczestnik wypełnia formularz, a&nbsp;arkusz, wiadomości i&nbsp;listy powstają bez przepisywania. Zobacz to na dwóch przykładach.</p>
+<div class="atabs" role="tablist" aria-label="Przykłady automatyzacji" hidden><button type="button" role="tab" id="t-eg" aria-controls="egzaminy" aria-selected="true">Odznaki jeździeckie</button><button type="button" role="tab" id="t-ob" aria-controls="obozy" aria-selected="false" tabindex="-1">Ferie i&nbsp;obozy</button></div>
+</div></div>
+<div id="egzaminy" role="tabpanel" aria-labelledby="t-eg">
+<div class="abl"><div class="wrap"><div class="au" role="group" aria-label="Przykład: zapis na odznakę trafia do arkusza, a z niego wychodzi e-mail i lista na egzamin">
+<div class="tel"><h3>Zapis na odznakę</h3><small>Odznaka</small><p class="in">Srebrna</p><small>Koń</small><p class="in">Wynajem z klubu</p><small>Termin</small><p class="in">14.03, wolne: 9</p><p class="go">Wyślij zgłoszenie</p></div>
+<div class="ln" aria-hidden="true"></div>
+<div class="sh"><header>Egzamin, 14&nbsp;marca<span>uzupełnia się sam</span></header><table><thead><tr><th>Uczestnik</th><th>Odznaka</th><th class=hd>Egzamin</th><th>Status</th></tr></thead><tbody><tr><td>Anna P.</td><td>Brązowa</td><td class=hd>pełny</td><td><i class="ok">zakwalifikowana</i></td></tr><tr><td>Marek D.</td><td>Srebrna</td><td class=hd>poprawkowy</td><td><i class="wt">do weryfikacji</i></td></tr><tr><td>Ola W.</td><td>Złota</td><td class=hd>pełny</td><td><i class="no">brak danych</i></td></tr><tr class=nw><td>Julia T.</td><td>Srebrna</td><td class=hd>pełny</td><td><i class="ne">nowe</i></td></tr></tbody></table><dl><div><dt>zajęte miejsca</dt><dd>16</dd></div><div><dt>wolne</dt><dd>9</dd></div><div><dt>limit terminu</dt><dd>25</dd></div></dl></div>
+<div class="ln" aria-hidden="true"></div>
+<div class="out"><div class="msg"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg>Do uczestnika</div><b>Zakwalifikowano Cię na egzamin</b><p>Srebrna, 14.03, godz. 10:00. Opłaty i&nbsp;dane do przelewu w&nbsp;wiadomości.</p></div><div class="msg"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg>Do organizatora</div><b>Lista na dzień egzaminu</b><p>PDF, jedna strona A4, gotowa do druku.</p></div></div>
+</div></div></div>
+<div class="ab"><div class="wrap eg">
+<h2>Egzamin na odznakę od zgłoszenia do wydruku</h2>
+<p class="intro">Organizator widzi wszystkie zgłoszenia w&nbsp;jednym panelu i&nbsp;kwalifikuje jednym kliknięciem. Pełny termin znika z&nbsp;formularza, a&nbsp;lista rezerwowa nie zajmuje miejsc.</p>
+<img class="wd" src="img/egzaminy/panel.webp" alt="Panel organizatora ze zgłoszeniami jednego terminu i ich statusami" width="1600" height="492">
+<div class="e4">
+<div class="ph"><div><h3>Formularz prowadzi krok po kroku</h3><p>Pokazuje tylko pytania o&nbsp;wybraną odznakę.</p><ul><li>własny koń albo wynajem,</li><li>egzamin pełny lub poprawkowy,</li><li>kontrola dat, telefonu i&nbsp;danych opiekuna.</li></ul></div><img src="img/egzaminy/formularz.webp" alt="Formularz zgłoszeniowy na telefonie z wyborem konia i terminu" width="880" height="1578"></div>
+<div class="ph"><div><h3>Lista wysłana z&nbsp;telefonu</h3><p>Organizator wybiera termin i&nbsp;kolumny, a&nbsp;PDF po kilkunastu sekundach jest na skrzynce.</p><ul><li>dostęp tylko dla wskazanych kont,</li><li>plik tymczasowy znika po wysyłce.</li></ul></div><img src="img/egzaminy/raporty.webp" alt="Panel raportów PDF na telefonie z wyborem terminu i kolumn" width="880" height="1602"></div>
+<div class="ls"><div><h3>Uczestnik wie, co i&nbsp;jak zapłacić</h3><p>E-mail po kwalifikacji podaje opłaty policzone według odznaki i&nbsp;członkostwa w&nbsp;klubie. Przy odmowie podaje powód.</p></div><img src="img/egzaminy/email.webp" alt="E-mail po kwalifikacji z podziałem opłat na przelew i płatność na miejscu" width="1502" height="978"></div>
+<div class="ls"><div><h3>Jedna strona A4 na egzamin</h3><p>System dobiera największą czcionkę, przy której cała lista mieści się na stronie.</p></div><img src="img/egzaminy/wydruk.webp" alt="Wydruk listy uczestników na A4 poziomo z dużą czcionką" width="1287" height="695"></div>
+</div>
+</div></div>
+</div>
+<div id="obozy" role="tabpanel" aria-labelledby="t-ob">
+<div class="abl"><div class="wrap"><div class="au" role="group" aria-label="Przykład: zapis na ferie trafia na listę turnusu, a rodzic i organizator dostają e-mail">
+<div class="tel"><h3>Zapis na ferie</h3><small>Uczestnik</small><p class="in">Zuzanna K.</p><small>Turnus</small><p class="in">II, sportowy</p><small>Poziom jazdy</small><p class="in">galop</p><p class="go">Wyślij zgłoszenie</p></div>
+<div class="ln" aria-hidden="true"></div>
+<div class="sh"><header>Turnus&nbsp;II, uczestnicy<span>uzupełnia się sam</span></header><table><thead><tr><th>Uczestnik</th><th>Karta</th><th>Zadatek</th></tr></thead><tbody><tr><td>Antoni W.</td><td><i class="ok">jest</i></td><td><i class="ok">wpłacony</i></td></tr><tr><td>Hanna L.</td><td><i class="ok">jest</i></td><td><i class="ok">wpłacony</i></td></tr><tr><td>Maja Z.</td><td><i class="no">brak</i></td><td><i class="no">brak</i></td></tr><tr class=nw><td>Zuzanna K.</td><td><i class="ne">nowe</i></td><td><i class="ne">nowe</i></td></tr></tbody></table><dl><div><dt>zgłoszenia</dt><dd>4</dd></div><div><dt>komplet</dt><dd>2</dd></div><div><dt>z brakami</dt><dd>2</dd></div></dl></div>
+<div class="ln" aria-hidden="true"></div>
+<div class="out"><div class="msg"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg>Do rodzica</div><b>Potwierdzenie zgłoszenia</b><p>Co dalej: karta kwalifikacyjna i&nbsp;zadatek. Dane do przelewu w&nbsp;wiadomości.</p></div><div class="msg"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg>Do organizatora</div><b>Nowe zgłoszenie</b><p>Zuzanna K., turnus&nbsp;II. „Odpowiedz” pisze prosto do rodzica.</p></div></div>
+</div></div></div>
+<div class="ab"><div class="wrap">
+<h2>Ferie, półkolonie i&nbsp;obozy bez kart odsyłanych mailem</h2>
+<p class="intro">Wcześniej była karta w&nbsp;PDF, ręczne przepisywanie danych i&nbsp;pilnowanie, kto przysłał kartę i&nbsp;zadatek. Teraz rodzic wypełnia jeden formularz.</p>
+<div class="a3">
+<div><h3>Jeden formularz</h3><p>Daty i&nbsp;ceny są przy każdym turnusie. Formularz sprawdza wiek uczestnika i&nbsp;adres e-mail, zbiera też zgodę RODO.</p></div>
+<div><h3>Rodzic wie, co dalej</h3><p>Potwierdzenie wychodzi od razu z&nbsp;konta stajni, z&nbsp;dalszymi krokami i&nbsp;danymi do przelewu.</p></div>
+<div><h3>Osobna lista na turnus</h3><p>Zgłoszenie samo dopisuje się do właściwej zakładki. Organizator odhacza kartę i&nbsp;zadatek.</p></div>
+</div>
+</div></div>
+</div>
+<div class="ab amore"><div class="wrap">
+<h2>Tak samo zautomatyzuję inne sprawy</h2>
+<div class="a3">
+<div><h3>Przypomnienia</h3><p>O&nbsp;zajęciach, zaległej płatności i&nbsp;końcu karnetu, SMS-em lub e&#8209;mailem.</p></div>
+<div><h3>Zestawienia i&nbsp;raporty</h3><p>Arkusz sam liczy zapisy, odwołania i&nbsp;płatności, a&nbsp;raport przychodzi o&nbsp;stałej porze.</p></div>
+<div><h3>Na koncie Google klubu lub firmy</h3><p>Formularze, arkusze i&nbsp;poczta, które już znasz. Dane zostają u&nbsp;Ciebie, bez nowych abonamentów.</p></div>
+</div>
+<div class="jump" style="margin:32px 0 0"><a class="btn b1 shine" style="--d:2.4s" href="index.html?temat=aplikacja#kontakt" data-goatcounter-click="cta-automatyzacje">Zapytaj o&nbsp;automatyzację</a></div>
+<p class="gnote">Przykłady na zmyślonych danych: klub, uczestnicy i&nbsp;konie nie są prawdziwe.</p>
+</div></div>
+</section>
+
+<section class="band" aria-labelledby="h-end">
+<div class="wrap end">
+<div><h2 id="h-end">Twoja stajnia pracuje inaczej? Dopasuję aplikację</h2><p class="intro">Najpierw rozmawiamy o&nbsp;tym, jak wygląda u&nbsp;Ciebie zwykły dzień. Potem robię prototyp, wdrażam go i&nbsp;utrzymuję.</p></div>
+<div class="jump"><a class="btn b1 shine" style="--d:3.6s" href="index.html?temat=aplikacja#kontakt" data-goatcounter-click="cta-aplikacje-koniec">Opisz swój problem</a></div>
+</div>
+</section>
+</main>
+<dialog class="zoom" id="zoom" aria-label="Powiększony zrzut ekranu"><button type="button" class="zx">Zamknij</button><img alt=""><button type="button" class="zp" aria-label="Poprzedni zrzut">‹</button><button type="button" class="zn" aria-label="Następny zrzut">›</button><span class="zc" aria-live="polite"></span></dialog>
+<footer><div class="wrap"><div class="flockrow"><span class="flab">Projekt i wykonanie</span><a class="logo flock" href="index.html" aria-label="EQUIX Stanisław Stołowski – strona główna">EQUI<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#krzyzak"/></svg><span class="who" aria-hidden="true">Stanisław<br>Stołowski</span></a></div><span>© 2026&nbsp;Equix Stanisław Stołowski · ul. Katarzyńska 137, 62-006 Gruszczyn · NIP 7773204599</span><span><a href="polityka.html">Polityka prywatności</a></span></div></footer>
+<script>
+{
+const m=document.querySelector('.menu'),l=document.getElementById('links');
+const setMenu=o=>{l.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.textContent=o?'Zamknij':'Menu'};
+m.addEventListener('click',()=>setMenu(!l.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&l.classList.contains('open')){setMenu(false);m.focus()}});
+}
+
+{const d=document.getElementById('zoom'),im=d.querySelector('img'),pv=d.querySelector('.zp'),nx=d.querySelector('.zn'),ct=d.querySelector('.zc');let set=[],k=0,x0=null,moved=0;
+const go=i=>{k=(i+set.length)%set.length;const t=set[k];im.src=t.src;im.alt=t.alt||'Zrzut ekranu aplikacji';const m=set.length>1;pv.hidden=nx.hidden=ct.hidden=!m;ct.textContent=(k+1)+' / '+set.length};
+document.querySelectorAll('img[src^="img/grafik/"],img[src^="img/trener/"],img[src^="img/egzaminy/"]').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');
+const o=()=>{const g=i.closest('.gphones,.gpics,.eg');set=g?[...g.querySelectorAll('img')]:[i];go(set.indexOf(i));d.showModal()};
+i.addEventListener('click',o);i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}})});
+pv.addEventListener('click',e=>{e.stopPropagation();go(k-1)});nx.addEventListener('click',e=>{e.stopPropagation();go(k+1)});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(k-1);if(e.key==='ArrowRight')go(k+1)});
+
+let y0=0,dy=0,ax=null;const reset=()=>{im.style.transition='transform .2s,opacity .2s';im.style.transform='';d.style.backgroundColor='';im.style.opacity=''};d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;dy=0;ax=null;im.style.transition='none'},{passive:true});d.addEventListener('touchmove',e=>{if(x0===null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(ax===null&&Math.hypot(mx,my)>10)ax=Math.abs(my)>Math.abs(mx)?'y':'x';if(ax!=='y')return;e.preventDefault();dy=my;const f=Math.max(0,1-Math.abs(dy)/400);im.style.transform='translateY('+dy+'px) scale('+(1-(1-f)*0.15)+')';d.style.backgroundColor='rgba(11,18,34,'+(0.94*f)+')'},{passive:false});d.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(ax==='y'){moved=Date.now();if(Math.abs(dy)>100){d.close()}reset();return}if(ax==='x'&&Math.abs(dx)>40&&set.length>1){moved=Date.now();go(k+(dx<0?1:-1))}});d.addEventListener('close',reset);
+d.addEventListener('click',()=>{if(Date.now()-moved<500)return;d.close()});}
+{const tabs=[...document.querySelectorAll('.atabs [role=tab]')],pan=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+const pick=i=>tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;pan[k].hidden=k!==i});
+tabs[0].parentElement.hidden=false;
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=1-i;pick(n);tabs[n].focus()}})});
+const fromHash=()=>{const i=pan.findIndex(p=>'#'+p.id===location.hash);pick(i<0?0:i);if(i>=0)document.getElementById('automatyzacje').scrollIntoView()};
+fromHash();addEventListener('hashchange',fromHash)}
+</script>
+</body>
+</html>

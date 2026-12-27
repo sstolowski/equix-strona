@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://equix.pl/sitemap.xml

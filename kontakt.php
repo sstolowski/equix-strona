@@ -1,6 +1,6 @@
 <?php
 // Formularz kontaktowy equix.pl – wysyła zgłoszenie e-mailem.
-// Hasło skrzynki (i ewentualnie inny odbiorca) w pliku equix-kontakt.php w katalogu domowym serwera WebH,
+// Hasło skrzynki (i ewentualnie inny odbiorca) w pliku equix-kontakt.php na serwerze WebH (folder strony albo katalog domowy),
 // poza katalogiem strony i poza repozytorium:
 //   <?php return ['haslo' => 'HASLO_DO_info@equix.pl'];
 header('Content-Type: application/json; charset=utf-8');
@@ -14,7 +14,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') koniec(false, 405);
 // Plik equix-kontakt.php w katalogu domowym serwera, jeśli istnieje, nadpisuje te ustawienia.
 $domyslny = 'info' . '@' . 'equix' . '.pl';
 $cfg = ['do' => $domyslny, 'od' => $domyslny];
-$cfgPlik = dirname(__DIR__, 2) . '/equix-kontakt.php';
+// plik z hasłem: w folderze strony albo w katalogu domowym (PHP nic z niego nie wyświetla)
+foreach ([__DIR__, dirname(__DIR__, 2)] as $kat) { $cfgPlik = $kat . '/equix-kontakt.php'; if (is_file($cfgPlik)) break; }
 if (is_file($cfgPlik)) { $c = require $cfgPlik; if (is_array($c)) $cfg = array_merge($cfg, $c); }
 if (empty($cfg['do']) || !filter_var($cfg['do'], FILTER_VALIDATE_EMAIL)) koniec(false, 500);
 $od = filter_var($cfg['od'] ?? '', FILTER_VALIDATE_EMAIL) ? $cfg['od'] : $domyslny;

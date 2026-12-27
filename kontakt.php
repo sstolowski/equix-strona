@@ -23,13 +23,11 @@ $od = filter_var($cfg['od'] ?? '', FILTER_VALIDATE_EMAIL) ? $cfg['od'] : $domysl
 // bot wypełnił ukryte pole – udajemy sukces, nic nie wysyłamy
 if (!empty($_POST['pole-bot'])) koniec(true);
 
-// prosty limit: najwyżej 5 wiadomości z jednego adresu IP na godzinę
+// prosty limit: najwyżej 5 wysłanych wiadomości z jednego adresu IP na godzinę (nieudane próby się nie liczą)
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
 $limitPlik = sys_get_temp_dir() . '/equix-kontakt-' . md5($ip);
 $czasy = array_filter(explode(',', @file_get_contents($limitPlik) ?: ''), fn($t) => $t && $t > time() - 3600);
 if (count($czasy) >= 5) koniec(false, 429);
-$czasy[] = time();
-@file_put_contents($limitPlik, implode(',', $czasy));
 
 function pole($n, $max = 200) {
   $v = trim((string)($_POST[$n] ?? ''));
@@ -60,7 +58,6 @@ if (filter_var($kontakt, FILTER_VALIDATE_EMAIL)) $naglowki[] = 'Reply-To: ' . $k
 
 $tytul = '=?UTF-8?B?' . base64_encode('Zapytanie z equix.pl – ' . $temat . ' – ' . $imie) . '?=';
 // Wysyłka przez serwer pocztowy WebH z logowaniem (hasło skrzynki tylko w pliku na serwerze).
-// Bez hasła w konfiguracji – zwykła funkcja mail().
 function smtpWyslij($cfg, $od, $do, $tytul, $tresc, $naglowki) {
   $host = $cfg['smtp'] ?? 'smtp.webh.email';
   $s = @stream_socket_client('ssl://' . $host . ':465', $en, $es, 15);
@@ -79,9 +76,9 @@ function smtpWyslij($cfg, $od, $do, $tytul, $tresc, $naglowki) {
   @fwrite($s, "QUIT\r\n"); fclose($s);
   return $ok;
 }
-$wyslano = !empty($cfg['haslo'])
-  ? smtpWyslij($cfg, $od, $cfg['do'], $tytul, $tresc, $naglowki)
-  : @mail($cfg['do'], $tytul, $tresc, implode("\r\n", $naglowki), '-f' . $od);
+// WebH wyłącza mail(), więc bez hasła nie ma jak wysłać
+$wyslano = !empty($cfg['haslo']) && smtpWyslij($cfg, $od, $cfg['do'], $tytul, $tresc, $naglowki);
+if ($wyslano) { $czasy[] = time(); @file_put_contents($limitPlik, implode(',', $czasy)); }
 // powód błędu (bez hasła) do pliku w katalogu domowym, niewidocznego z internetu
-if (!$wyslano) @file_put_contents(dirname(__DIR__, 2) . '/equix-blad.txt', date('c') . ' ' . (empty($cfg['haslo']) ? 'brak hasla, uzyto mail()' : ($GLOBALS['blad'] ?? 'nieznany')) . "\n", FILE_APPEND);
+if (!$wyslano) @file_put_contents(dirname(__DIR__, 2) . '/equix-blad.txt', date('c') . ' ' . (empty($cfg['haslo']) ? 'brak pliku equix-kontakt.php z haslem' : ($GLOBALS['blad'] ?? 'nieznany')) . "\n", FILE_APPEND);
 koniec($wyslano, $wyslano ? 200 : 500);

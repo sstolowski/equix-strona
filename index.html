@@ -310,6 +310,99 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 .lbp,.lbn{top:50%;margin-top:-24px;display:none}.lbp{left:12px}.lbn{right:12px}
 @media(hover:hover) and (pointer:fine){.lbp,.lbn{display:block}}
 .lbc{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#F7F5F0B3;font:500 14px Inter,sans-serif;pointer-events:none}
+
+.dots{display:flex;justify-content:center;gap:7px;margin-top:6px}.dots i{width:7px;height:7px;border-radius:4px;background:var(--ink);opacity:.25;transition:width .25s,opacity .25s,background .25s}.dots i.on{width:22px;opacity:1;background:var(--acc)}
+/* === TABLET I KOMPUTER (od 601 px) – telefon bez zmian === */
+@media(min-width:601px){
+/* odstępy między sekcjami */
+.band{padding:clamp(52px,5.4vw,76px) 0}
+.band:not(.dark)+.band:not(.dark){padding-top:0}
+.grid4,.apps,.res,.about,.rider,.strip{margin-top:32px}.jtop{gap:40px 56px}
+/* góra strony: liczby na całą szerokość, równo z kartami pod nimi */
+.hero{padding:44px 0 56px}
+.htext{max-width:none;display:flex;flex-direction:column}.htext .acts{order:1;margin-top:26px}.htext .stats{order:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.pillars{margin-top:30px}
+.stats div,.lstats div{text-align:center}.stats dd,.lstats span{display:block;max-width:30ch;margin-inline:auto;text-wrap:balance}
+/* drągi dokładnie pod słowami, na ich długość */
+.poles{display:none}.sub1{line-height:1.5}.hero .lead{margin-top:26px}
+.sub1 u{position:relative;display:inline-block}.sub1 u::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:6px;background:repeating-linear-gradient(90deg,var(--c) 0 calc(100%/11),var(--navy) calc(100%/11) calc(200%/11));outline:1px solid #F7F5F0}
+/* dwa równe, szerokie przyciski od krawędzi do krawędzi */
+.htext .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.htext .acts .btn{width:100%;min-height:56px;font-size:17px;padding:0 10px;white-space:nowrap}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.quick .btn{padding:0 12px}
+/* treningi: 3 karty u góry, 2 po połowie na dole */
+#jezdziectwo .grid4{grid-template-columns:repeat(6,minmax(0,1fr))}
+#jezdziectwo .grid4 .card{grid-column:span 2}#jezdziectwo .grid4 .card:nth-child(n+4){grid-column:span 3}
+/* strzałki galerii */
+.gal{position:relative}.strip{scrollbar-width:none;padding-bottom:0}.strip::-webkit-scrollbar{display:none}
+.snav{display:block;margin:0}.snav .btn{position:absolute;z-index:2;top:50%;width:52px;min-width:0;height:52px;min-height:0;margin-top:-26px;padding:0;border:0;border-radius:50%;background:#fff;color:#14213D;font-size:0;box-shadow:0 4px 18px #14213D4d;transition:opacity .25s,background .2s,color .2s}
+.snav .btn:first-child{left:-22px}.snav .btn:last-child{right:-22px}
+.snav .btn::before{content:"";width:11px;height:11px;border:solid currentColor;border-width:0 0 2.5px 2.5px;border-radius:1px;transform:translateX(2.5px) rotate(45deg)}.snav .btn:last-child::before{transform:translateX(-2.5px) rotate(225deg)}
+.snav .btn:hover{background:#1F6F5C;color:#fff;transform:none}.snav .btn:active{transform:scale(.94)}.snav .btn[aria-disabled=true]{opacity:0;pointer-events:none}
+.dots{margin-top:16px}
+/* wyniki */
+.res-top{grid-template-columns:minmax(0,1fr);gap:28px}
+.stmt{max-width:none;font-size:clamp(32px,4vw,52px)}.stmt em{display:block}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tally div{display:flex;justify-content:center;align-items:baseline;gap:10px;padding:14px 16px}
+.tally b{font-size:32px;white-space:nowrap}.tally div>span{font-size:16px}.tally .m{width:16px;height:16px;margin-right:10px;vertical-align:2px}
+.res{grid-template-columns:minmax(0,1fr);gap:24px}
+/* tabele: rok, medal i nazwa zawodów obok siebie, na białym tle */
+.tbl,.rlist{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl{display:block;font-size:17px}.tbl thead,.tbl tbody{display:block}
+.tbl tr{display:grid;grid-template-columns:64px 220px minmax(0,1fr);gap:0 20px;align-items:baseline;padding:13px 24px}
+.tbl th,.tbl td{padding:0;border:0}.tbl th:nth-child(3),.tbl td:nth-child(3){order:2}.tbl th:nth-child(2),.tbl td:nth-child(2){order:3}
+.tbl thead tr{border-bottom:1px solid var(--line)}.tbl th{font-size:15px}
+.tbl tbody tr:nth-child(even),.rlist li:nth-child(even){background:color-mix(in srgb,var(--bg) 70%,var(--card))}
+.tbl td:nth-child(2),.rlist .rn{font-weight:500}.tbl .m{margin-right:10px}
+.more-btn{display:flex;width:fit-content;margin:0 auto}
+.more .hl{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.more .hl li{padding:14px 16px}
+/* jako zawodnik: ten sam układ co tabela medali */
+.rider{grid-template-columns:minmax(0,1fr);gap:20px;padding:0;border:0;border-radius:0;background:none;margin-top:44px}
+.rider h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:6px}
+.rider .chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.rider .chips li{background:var(--card);padding:12px 14px;font-size:15px}
+.rlist{gap:0;font-size:17px}
+.rlist li{display:grid;grid-template-columns:64px 14px 216px minmax(0,1fr);padding:13px 24px;align-items:baseline}
+.rlist li .m{grid-column:2;grid-row:1;margin:0 0 0 20px}.rlist li .rr{white-space:nowrap;grid-column:3;grid-row:1;padding-left:30px}.rlist li .rn{grid-column:4;grid-row:1;padding-left:30px}.rlist b{margin:0;font-weight:600}.rlist .ds{display:none}
+#moreR{margin-top:20px}
+/* logistyka */
+.lstats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}.lstats b{font-size:clamp(28px,3.4vw,42px)}
+.quals{max-width:none;margin-top:28px}
+.steps4{gap:16px;border-top:0;margin-top:32px}
+.steps4 li,.steps4 li.lit{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;position:relative;overflow:hidden}
+.steps4 li{transition:opacity .9s,border-color .7s,box-shadow .7s,transform .7s}
+.steps4 li::after{content:"";position:absolute;left:0;top:0;height:5px;width:0;background:repeating-linear-gradient(90deg,#F0954D 0 18px,var(--navy) 18px 36px);transition:width .2s}
+.steps4 li::before{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid #F0954D;font-size:15px;margin-bottom:12px;transition:background .7s,color .7s}
+.steps4 li.now{border-color:#F0954D;box-shadow:0 0 0 2px #F0954D,0 10px 28px color-mix(in srgb,#F0954D 32%,transparent);transform:translateY(-4px)}
+.steps4 li.now::after{width:100%;transition:width 1.5s ease-out}.steps4 li.now::before{background:#F0954D;color:#14213D}
+/* o mnie */
+.about{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);grid-template-rows:auto auto 1fr;gap:16px clamp(28px,4vw,56px)}
+.about>div:first-child{display:contents}.about .portret{grid-row:1/span 3;max-width:none;margin:0;height:100%;aspect-ratio:auto}.about p{grid-column:2;max-width:none}.about p+p{margin:0}.pill3{grid-column:2;margin-top:8px}
+/* pytania w dwóch kolumnach */
+.faq{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start;margin-top:28px}
+.faq details:nth-last-child(2){border-bottom:1px solid var(--line)}.faq summary{font-size:18px}
+/* kontakt */
+.contact,.firma{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,4vw,56px)}
+form{grid-template-columns:repeat(2,minmax(0,1fr))}form>*{grid-column:1/-1}form>.field:has(#imie),form>.field:has(#email){grid-column:auto;align-content:start}
+fieldset.qs{margin:0 0 4px}textarea{min-height:96px}
+.firma{position:relative;margin-top:44px;padding-top:36px;border-top:0}.firma::before{content:"";position:absolute;top:0;left:max(5vw,16px);right:max(5vw,16px);height:1px;background:#2C3D66}
+.map,.map iframe{min-height:230px}
+}
+@media(min-width:601px) and (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}.faq{gap:0 28px}.faq summary{font-size:17px}}
+@media(min-width:901px){.quick{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:repeat(4,minmax(0,1fr))}.contact>div:first-child{position:sticky;top:100px}}
+@media(min-width:601px) and (max-width:900px){
+.hero{min-height:0}.grid4{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:18px}.card h3{font-size:19px}.card p{font-size:15px}.opts{grid-template-columns:repeat(4,minmax(0,1fr))}.opt span{font-size:13.5px;padding:8px 6px}
+.tbl,.rlist{font-size:16px}.tbl tr{grid-template-columns:48px 196px minmax(0,1fr);gap:0 14px;padding:12px 16px}.rlist li{grid-template-columns:48px 14px 182px minmax(0,1fr);padding:12px 16px}.rlist li .m{margin-left:14px}.rlist li .rr{padding-left:24px}.rlist li .rn{padding-left:28px}.pill{padding:14px 16px}}
+@media(min-width:701px) and (max-width:900px){
+.pillars,.list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pil,.item{padding:24px 18px 16px}.pil .pt,.item h3{font-size:19px}.pil ul,.item p{font-size:15px}
+.steps4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.steps4 li,.steps4 li.lit{padding:16px 14px;font-size:15px}}
+@media(min-width:1000px){#logistyka .card h3{font-size:19px;white-space:nowrap}#logistyka .card h3 br{display:none}}
+/* drąg pod tytułem ma długość tekstu nad nim */
+h2.sbar::after{background:repeating-linear-gradient(90deg,var(--sc) 0 calc(100%/var(--n,9)),var(--navy) calc(100%/var(--n,9)) calc(200%/var(--n,9)))}
+h2.sbar.in::after{width:var(--w,112px)}
+@media(min-width:601px){#logistyka .lcta,.list .btn{display:flex;width:fit-content;min-width:320px;min-height:62px;margin:36px auto 0;padding:0 48px;font-size:19px}.list .btn{justify-self:center;margin-top:20px}}
+/* telefon: wystaje kawałek następnego zdjęcia, pod spodem kropki */
+@media(max-width:600px){.strip{margin-right:calc(-1*max(5vw,16px));padding-right:max(5vw,16px);scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip .ph{flex-basis:84%;width:84%}.strip.pion .ph{flex-basis:74%;width:74%}}
 </style>
 </head>
 <body>
@@ -450,17 +543,17 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 </div>
 <div>
 <ul class="rlist" id="rmed">
-<li><span class="m s"></span><b>2026</b> Halowy Puchar Wielkopolski w&nbsp;ujeżdżeniu, kategoria Open – srebro, Jaszkowo</li>
-<li><span class="m z"></span><b>2026</b> Halowe Mistrzostwa Wielkopolski w&nbsp;skokach przez przeszkody, kategoria Business – złoto, Krajkowo</li>
-<li><span class="m" style="background:var(--acc)"></span><b>2026</b> Mistrzostwa Polski w&nbsp;skokach przez przeszkody, kategoria Business – 4.&nbsp;miejsce, Jaszkowo</li>
-<li><span class="m b"></span><b>2026</b> Mistrzostwa Wielkopolski w&nbsp;ujeżdżeniu, kategoria Open – brąz, Baborówko</li>
-<li><span class="m z"></span><b>2022</b> Mistrzostwa Wielkopolski w&nbsp;ujeżdżeniu, kategoria Amator – złoto, Racot</li>
-<li><span class="m z"></span><b>2019</b> Akademickie Mistrzostwa Polski, ujeżdżenie – złoto, Radzionków</li>
-<li><span class="m z"></span><b>2018</b> Akademickie Mistrzostwa Polski, ujeżdżenie – złoto, Radzionków</li>
-<li><span class="m s"></span><b>2017</b> Akademickie Mistrzostwa Polski, ujeżdżenie – srebro, Radzionków</li>
-<li><span class="m z"></span><b>2016</b> Akademickie Mistrzostwa Polski, klasyfikacja kombinowana – złoto, Gajewniki</li>
-<li><span class="m b"></span><b>2012</b> Halowy Puchar Polski Kuców i&nbsp;Małych Koni w&nbsp;skokach przez przeszkody, grupa E – brąz, Jaszkowo</li>
-<li><span class="m z"></span><b>2010</b> Puchar Polski Kuców w&nbsp;ujeżdżeniu, kuce do 148&nbsp;cm – złoto, Hermanów</li>
+<li><span class="m s"></span><b>2026</b> <span class="rn">Halowy Puchar Wielkopolski w&nbsp;ujeżdżeniu, kategoria Open</span><span class="ds"> – </span><span class="rr">srebro, Jaszkowo</span></li>
+<li><span class="m z"></span><b>2026</b> <span class="rn">Halowe Mistrzostwa Wielkopolski w&nbsp;skokach przez przeszkody, kategoria Business</span><span class="ds"> – </span><span class="rr">złoto, Krajkowo</span></li>
+<li><span class="m" style="background:var(--acc)"></span><b>2026</b> <span class="rn">Mistrzostwa Polski w&nbsp;skokach przez przeszkody, kategoria Business</span><span class="ds"> – </span><span class="rr">4.&nbsp;miejsce, Jaszkowo</span></li>
+<li><span class="m b"></span><b>2026</b> <span class="rn">Mistrzostwa Wielkopolski w&nbsp;ujeżdżeniu, kategoria Open</span><span class="ds"> – </span><span class="rr">brąz, Baborówko</span></li>
+<li><span class="m z"></span><b>2022</b> <span class="rn">Mistrzostwa Wielkopolski w&nbsp;ujeżdżeniu, kategoria Amator</span><span class="ds"> – </span><span class="rr">złoto, Racot</span></li>
+<li><span class="m z"></span><b>2019</b> <span class="rn">Akademickie Mistrzostwa Polski, ujeżdżenie</span><span class="ds"> – </span><span class="rr">złoto, Radzionków</span></li>
+<li><span class="m z"></span><b>2018</b> <span class="rn">Akademickie Mistrzostwa Polski, ujeżdżenie</span><span class="ds"> – </span><span class="rr">złoto, Radzionków</span></li>
+<li><span class="m s"></span><b>2017</b> <span class="rn">Akademickie Mistrzostwa Polski, ujeżdżenie</span><span class="ds"> – </span><span class="rr">srebro, Radzionków</span></li>
+<li><span class="m z"></span><b>2016</b> <span class="rn">Akademickie Mistrzostwa Polski, klasyfikacja kombinowana</span><span class="ds"> – </span><span class="rr">złoto, Gajewniki</span></li>
+<li><span class="m b"></span><b>2012</b> <span class="rn">Halowy Puchar Polski Kuców i&nbsp;Małych Koni w&nbsp;skokach przez przeszkody, grupa E</span><span class="ds"> – </span><span class="rr">brąz, Jaszkowo</span></li>
+<li><span class="m z"></span><b>2010</b> <span class="rn">Puchar Polski Kuców w&nbsp;ujeżdżeniu, kuce do 148&nbsp;cm</span><span class="ds"> – </span><span class="rr">złoto, Hermanów</span></li>
 </ul>
 <button type="button" class="btn b2 more-btn" id="moreR" aria-expanded="false" aria-controls="rmed">Pokaż wszystkie wyniki (11)</button>
 </div>
@@ -499,7 +592,7 @@ fieldset.qs{border:0;margin:0 0 14px;padding:0;min-width:0}fieldset.qs[hidden]{d
 <div class="card"><h3>Obsada i&nbsp;wyposażenie</h3><p>Liczba pracowników bezpośrednich i&nbsp;pośrednich, transport wewnętrzny, sprzęt i&nbsp;lista nakładów (Capex).</p></div>
 <div class="card"><h3>Usprawnienia i&nbsp;automatyzacja</h3><p>Co da się uprościć albo zautomatyzować. Narzędzia AI, które przyspieszają analizę danych i&nbsp;raporty.</p></div>
 <div class="card"><h3>Analiza danych klienta</h3><p>Porządkuję dane o&nbsp;asortymencie, wolumenach i&nbsp;zamówieniach i&nbsp;sprawdzam, co z&nbsp;nich wynika dla procesu.</p></div>
-<div class="card"><h3>Oferta<br>i&nbsp;prezentacja</h3><p>Koncepcja, warianty i&nbsp;koszty zebrane w&nbsp;dokumencie, który można przedstawić zarządowi.</p></div>
+<div class="card"><h3>Oferta <br>i&nbsp;prezentacja</h3><p>Koncepcja, warianty i&nbsp;koszty zebrane w&nbsp;dokumencie, który można przedstawić zarządowi.</p></div>
 </div>
 <ol class="steps4">
 <li><b>Dane</b> Wolumeny, asortyment, zamówienia i&nbsp;obecny układ.</li>
@@ -620,11 +713,17 @@ document.querySelectorAll('[data-reveal]').forEach(b=>b.addEventListener('click'
 {const t=document.getElementById('medale'),mb=document.getElementById('moreMed');mb.addEventListener('click',()=>{const o=t.classList.toggle('all');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Pokaż mniej':'Pokaż wszystkie medale (19)';if(!o)t.scrollIntoView({block:'start'})})}
 // telefon/tablet: podświetl kartę dopiero, gdy jest w całości widoczna (przy kilku – tę bliżej środka)
 {const hd=document.querySelector('header');let tick=false;
-const groups=[[matchMedia('(max-width:900px)'),document.querySelector('.pillars'),'.pil'],[matchMedia('(max-width:600px)'),document.querySelector('#jezdziectwo .grid4'),'.card']].filter(g=>g[1]).map(([mq,box,sel])=>({mq,box,cards:[...box.querySelectorAll(sel)]}));
+const groups=[[matchMedia('(max-width:700px)'),document.querySelector('.pillars'),'.pil'],[matchMedia('(max-width:600px)'),document.querySelector('#jezdziectwo .grid4'),'.card']].filter(g=>g[1]).map(([mq,box,sel])=>({mq,box,cards:[...box.querySelectorAll(sel)]}));
 const upd=()=>{tick=false;const top=hd.getBoundingClientRect().bottom,mid=(top+innerHeight)/2;
-groups.forEach(({mq,box,cards})=>{let best=null,bd=1e9;if(mq.matches)cards.forEach(c=>{const r=c.getBoundingClientRect();if(r.top>=top-2&&r.bottom<=innerHeight+2){const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=c}}});
+groups.forEach(({mq,box,cards})=>{if(!mq.matches&&box.matches('.pillars'))return;let best=null,bd=1e9;if(mq.matches)cards.forEach(c=>{const r=c.getBoundingClientRect();if(r.top>=top-2&&r.bottom<=innerHeight+2){const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=c}}});
 cards.forEach(c=>c.classList.toggle('on',c===best));box.classList.toggle('has-on',!!best)})};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()}
+// tablet/komputer: trzy działy w rzędzie podświetlają się po kolei podczas zjeżdżania, żaden nie jest pomijany przy szybkim przewijaniu
+{const box=document.querySelector('.pillars'),cards=[...box.children],row=matchMedia('(min-width:701px)'),hd=document.querySelector('header');let cur=-1,goal=-1,t=0;
+const step=()=>{t=0;if(!row.matches||cur===goal)return;cur+=Math.sign(goal-cur);cards.forEach((c,i)=>c.classList.toggle('on',i===cur));box.classList.toggle('has-on',!!cards[cur]);if(cur!==goal)t=setTimeout(step,cards[cur]?450:0)};
+const aim=()=>{if(!row.matches){cur=goal=-1;return}const r=box.getBoundingClientRect(),top=r.top+scrollY,from=Math.max(20,top+r.height-innerHeight),to=Math.max(from+r.height,top-hd.getBoundingClientRect().height+r.height*.14);
+goal=scrollY<from?-1:Math.min(3,Math.floor((scrollY-from)/(to-from)*3));if(!t)step()};
+addEventListener('scroll',aim,{passive:true});addEventListener('resize',aim);aim()}
 {const t=document.getElementById('rmed'),mb=document.getElementById('moreR'),lab=mb.textContent;mb.addEventListener('click',()=>{const o=t.classList.toggle('all');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Pokaż mniej':lab})}
 // telefon: cała karta usługi klikalna (link „Zapytaj o…” jest schowany)
 document.querySelectorAll('#jezdziectwo .card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a'))return;const a=c.querySelector('a');if(a&&getComputedStyle(a).position==='absolute')a.click()}));
@@ -691,9 +790,11 @@ const on=()=>{fire(deep);clearTimeout(idle);if(left.length)idle=setTimeout(()=>f
 const cnts=[...document.querySelectorAll('.cnt')];if(!rm)cnts.forEach(el=>el.textContent='0');
 let cntGo=false;once([document.querySelector('.tally'),document.getElementById('h-w')],()=>{if(cntGo)return;cntGo=true;cnts.forEach(el=>{if(rm)return;const to=+el.dataset.to,t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},1,45);
 // 3. drąg pod tytułem sekcji
-document.querySelectorAll('section.band').forEach(sec=>{const h=document.getElementById(sec.getAttribute('aria-labelledby'));if(h){h.classList.add('sbar');once([h],x=>x.classList.add('in'))}});
+document.querySelectorAll('section.band').forEach(sec=>{const h=document.getElementById(sec.getAttribute('aria-labelledby'));if(h){h.classList.add('sbar');const fit=()=>{const q=[],g=document.createRange(),w=document.createTreeWalker(h,4);while(w.nextNode()){g.selectNodeContents(w.currentNode);q.push(...[...g.getClientRects()].filter(x=>x.width>1))}const b=h.getBoundingClientRect();if(!q.length||!b.width)return;const low=Math.max(...q.map(x=>x.bottom)),hi=Math.min(...q.filter(x=>x.bottom===low).map(x=>x.height)),p=Math.min(1,(Math.max(...q.filter(x=>x.bottom>low-hi/2).map(x=>x.right))-b.left)/b.width,13.3*parseFloat(getComputedStyle(document.getElementById('h-l')).fontSize)/h.offsetWidth);h.style.setProperty('--w',p*100+'%');h.style.setProperty('--n',Math.round(p*h.offsetWidth/28)*2+1)};fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);new ResizeObserver(fit).observe(h);once([h],x=>x.classList.add('in'))}});
 // 4. kroki po kolei
-once(document.querySelectorAll('.steps4'),ol=>{[...ol.children].forEach((li,i)=>setTimeout(()=>li.classList.add('lit'),rm?0:250+i*550))},.5);}
+once(document.querySelectorAll('.steps4'),ol=>{const li=[...ol.children];
+if(rm||!matchMedia('(min-width:601px)').matches){li.forEach((x,i)=>setTimeout(()=>x.classList.add('lit'),rm?0:250+i*550));return}
+let i=0;const step=()=>{li.forEach((x,k)=>x.classList.toggle('now',k===i));li[i].classList.add('lit');i=(i+1)%li.length};setTimeout(()=>{step();setInterval(step,1900)},300)},.5);}
 </script>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Zdjęcia"><div class="lbt" id="lbt"></div><button type="button" class="lbx" aria-label="Zamknij">✕</button><button type="button" class="lbp" aria-label="Poprzednie zdjęcie">←</button><button type="button" class="lbn" aria-label="Następne zdjęcie">→</button><div class="lbc" id="lbc" aria-live="polite"></div></div>
 <script>
@@ -701,7 +802,12 @@ once(document.querySelectorAll('.steps4'),ol=>{[...ol.children].forEach((li,i)=>
 let wasR=false,hf=0,prevP=false;const pils=document.querySelectorAll('.pillars .pil'),acts=pils[pils.length-1],quick=document.querySelector('#kontakt .quick');
 function upd(){const past=acts?acts.getBoundingClientRect().bottom<innerHeight-bar.offsetHeight-12:scrollY>300;const target=innerHeight-bar.offsetHeight+parseFloat(getComputedStyle(bar).paddingTop);const reached=quick&&quick.getBoundingClientRect().top<=target;const on=past&&!reached;if(past!==prevP&&!reached&&!wasR)bar.classList.add('anim');else if(reached||wasR)bar.classList.remove('anim');prevP=past;if(reached||(wasR&&on)){bar.classList.add('hand');cancelAnimationFrame(hf);hf=requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!bar.dataset.r)bar.classList.remove('hand')}))}bar.dataset.r=reached?'1':'';wasR=!!reached;bar.classList.toggle('on',on);bar.inert=!on}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}}
-{document.querySelectorAll('.snav button').forEach(b=>b.addEventListener('click',()=>{const sp=b.parentNode.previousElementSibling;sp.scrollBy({left:b.dataset.s*sp.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}))}
+{document.querySelectorAll('.snav').forEach(n=>{const sp=n.previousElementSibling,bs=[...n.children],ph=sp.children;let goal=null,t=0;const dots=document.createElement('div');dots.className='dots';dots.setAttribute('aria-hidden','true');const gal=document.createElement('div');gal.className='gal';sp.before(gal);gal.append(sp,n);gal.after(dots);
+const max=()=>Math.max(0,sp.scrollWidth-sp.clientWidth),pos=()=>Math.min(max(),Math.max(0,goal??sp.scrollLeft)),end=b=>+b.dataset.s<0?pos()<4:pos()>max()-4;
+const upd=()=>{bs.forEach(b=>b.setAttribute('aria-disabled',end(b)));const x=sp.scrollLeft,w=ph[1].offsetLeft-ph[0].offsetLeft,k=Math.max(1,Math.round(sp.clientWidth/w)),pg=Math.ceil(ph.length/k),at=x>=max()-4&&max()>0?pg-1:Math.min(pg-1,Math.round(x/(w*k)));if(dots.children.length!==pg)dots.replaceChildren(...Array.from({length:pg},()=>document.createElement('i')));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===at))};
+bs.forEach(b=>b.addEventListener('click',()=>{if(end(b))return;const w=ph[1].offsetLeft-ph[0].offsetLeft,k=Math.max(1,Math.round(sp.clientWidth/w));
+goal=Math.min(max(),Math.max(0,(Math.round(pos()/w)+b.dataset.s*k)*w));sp.scrollTo({left:goal,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});upd()}));
+sp.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{goal=null;upd()},150);upd()},{passive:true});addEventListener('resize',()=>{goal=null;upd()});upd()})}
 {// podgląd zdjęć: przesuwanie w bok, zamykanie gestem w górę lub w dół
 const lb=document.getElementById('lb'),t=document.getElementById('lbt'),c=document.getElementById('lbc');let opener=null,n=0;
 const cur=()=>Math.round(t.scrollLeft/t.clientWidth),upd=()=>{c.textContent=(cur()+1)+' / '+n},go=d=>t.scrollTo({left:(cur()+d)*t.clientWidth});

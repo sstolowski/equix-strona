@@ -465,7 +465,7 @@ h3.why{margin:clamp(28px,4vw,48px) 0 0}
 </section>
 </main>
 <dialog class="zoom" id="zoom" aria-label="Powiększony zrzut ekranu"><button type="button" class="zx">Zamknij</button><img alt=""><button type="button" class="zp" aria-label="Poprzedni zrzut">‹</button><button type="button" class="zn" aria-label="Następny zrzut">›</button><span class="zc" aria-live="polite"></span></dialog>
-<footer><div class="wrap"><div class="flockrow"><span class="flab">Projekt i wykonanie</span><a class="logo flock" href="index.html" aria-label="EQUIX Stanisław Stołowski – strona główna">EQUI<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#krzyzak"/></svg><span class="who" aria-hidden="true">Stanisław<br>Stołowski</span></a></div><span>© 2026&nbsp;Equix Stanisław Stołowski · ul. Katarzyńska 137, 62-006 Gruszczyn · NIP 7773204599</span><span><a href="polityka.html">Polityka prywatności</a></span></div></footer>
+<footer><div class="wrap"><div class="flockrow"><span class="flab">Projekt i wykonanie</span><a class="logo flock" href="index.html" aria-label="EQUIX Stanisław Stołowski – strona główna">EQUI<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#krzyzak"/></svg><span class="who" aria-hidden="true">Stanisław<br>Stołowski</span></a></div><span>© 2026–<span id="rok">2027</span>&nbsp;Equix Stanisław Stołowski · ul. Katarzyńska 137, 62-006 Gruszczyn · NIP 7773204599</span><span><a href="polityka.html">Polityka prywatności</a></span></div></footer>
 <script>
 {
 const m=document.querySelector('.menu'),l=document.getElementById('links');
@@ -491,5 +491,6 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener(
 const fromHash=()=>{const i=pan.findIndex(p=>'#'+p.id===location.hash);pick(i<0?0:i);if(i>=0)document.getElementById('automatyzacje').scrollIntoView()};
 fromHash();addEventListener('hashchange',fromHash)}
 </script>
+<script>document.getElementById("rok").textContent=Math.max(2027,new Date().getFullYear())</script>
 </body>
 </html>

@@ -689,7 +689,7 @@ h2.sbar.in::after{width:var(--w,112px)}
 
 <footer>
 <div class="wrap"><div class="flockrow"><span class="flab">Projekt i wykonanie</span><a class="logo flock" href="#" aria-label="EQUIX Stanisław Stołowski – strona główna">EQUI<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#krzyzak"/></svg><span class="who" aria-hidden="true">Stanisław<br>Stołowski</span></a></div>
-<span>© 2026&nbsp;Equix Stanisław Stołowski · ul. Katarzyńska 137, 62-006 Gruszczyn · NIP 7773204599&nbsp;· <button type="button" class="linkbtn" data-reveal="tel" data-goatcounter-click="klik-telefon">Pokaż telefon</button></span>
+<span>© 2026–<span id="rok">2027</span>&nbsp;Equix Stanisław Stołowski · ul. Katarzyńska 137, 62-006 Gruszczyn · NIP 7773204599&nbsp;· <button type="button" class="linkbtn" data-reveal="tel" data-goatcounter-click="klik-telefon">Pokaż telefon</button></span>
 <span class="fcred">Zdjęcia: Foto Basta, faraa (CH Jaszkowo), M&amp;R Photo, M.&nbsp;Kubiak i&nbsp;fotografowie podpisani na zdjęciach.</span>
 <span><a href="polityka.html">Polityka prywatności</a></span>
 </div>
@@ -829,5 +829,6 @@ t.addEventListener('click',e=>{if(e.target===t)close()});
 // po wczytaniu strony dociągnij resztę zdjęć galerii, żeby przesuwanie było płynne
 addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.strip img[loading=lazy]').forEach(i=>i.loading='eager'),1500));
 </script>
+<script>document.getElementById("rok").textContent=Math.max(2027,new Date().getFullYear())</script>
 </body>
 </html>
